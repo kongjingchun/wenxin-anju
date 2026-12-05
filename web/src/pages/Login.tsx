@@ -24,9 +24,17 @@ export function LoginPage() {
   }, [tab, state.gridStaff])
 
   if (state.loggedIn) {
+    const resident =
+      state.role === 'resident'
+        ? state.residents.find((r) => r.id === state.currentResidentId)
+        : null
+    const residentHome =
+      resident && !resident.safetySigned
+        ? '/resident/safety'
+        : '/resident'
     return (
       <Navigate
-        to={state.role === 'grid' ? '/grid' : '/resident'}
+        to={state.role === 'grid' ? '/grid' : residentHome}
         replace
       />
     )
@@ -38,7 +46,12 @@ export function LoginPage() {
       setError(err)
       return
     }
-    navigate('/resident')
+    const resident = state.residents.find((r) => r.id === residentId)
+    navigate(
+      resident && !resident.safetySigned
+        ? '/resident/safety'
+        : '/resident',
+    )
   }
 
   const enterGrid = (staffId: string) => {

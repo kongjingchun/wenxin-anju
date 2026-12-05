@@ -26,5 +26,15 @@ export function RequireAuth() {
     return <Navigate to="/grid" replace />
   }
 
+  // 住户未完成安全签署时，仅允许停留在签署页
+  if (
+    state.role === 'resident' &&
+    currentResident &&
+    !currentResident.safetySigned &&
+    path !== '/resident/safety'
+  ) {
+    return <Navigate to="/resident/safety" replace />
+  }
+
   return <Outlet />
 }

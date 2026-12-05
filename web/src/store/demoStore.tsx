@@ -71,7 +71,17 @@ interface DemoStoreValue {
   removeGridStaff: (staffId: string) => string | null
   setGridStaffDisabled: (staffId: string, disabled: boolean) => string | null
   signSafety: (signatureDataUrl: string) => void
-  addVehicle: (input: { brand: string; plateNo: string; residentId?: string }) => void
+  addVehicle: (input: {
+    brand: string
+    plateNo: string
+    residentId?: string
+    autoApprove?: boolean
+  }) => void
+  reviewVehicle: (
+    vehicleId: string,
+    approve: boolean,
+    note?: string,
+  ) => string | null
   removeVehicle: (vehicleId: string) => void
   submitAppeal: (input: {
     title: string
@@ -376,18 +386,62 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
               : r,
           ),
         })),
-      addVehicle: ({ brand, plateNo, residentId }) =>
+      addVehicle: ({ brand, plateNo, residentId, autoApprove }) =>
         patch((s) => {
+          const approved = !!autoApprove
+          const staff =
+            s.gridStaff.find((g) => g.id === s.currentGridStaffId)?.name ??
+            '网格员'
           const vehicle: Vehicle = {
             id: uid('v'),
             residentId: residentId || s.currentResidentId,
             brand,
             plateNo,
             registeredAt: new Date().toISOString(),
-            qrCode: `WX-VEH-${Date.now().toString().slice(-6)}`,
+            qrCode: approved
+              ? `WX-VEH-${Date.now().toString().slice(-6)}`
+              : '待审核发放',
+            status: approved ? 'approved' : 'pending',
+            reviewedAt: approved ? new Date().toISOString() : undefined,
+            reviewedBy: approved ? staff : undefined,
           }
           return { ...s, vehicles: [vehicle, ...s.vehicles] }
         }),
+      reviewVehicle: (vehicleId, approve, note) => {
+        let err: string | null = null
+        patch((s) => {
+          const target = s.vehicles.find((v) => v.id === vehicleId)
+          if (!target) {
+            err = '车辆记录不存在'
+            return s
+          }
+          if (target.status !== 'pending') {
+            err = '仅待审核车辆可操作'
+            return s
+          }
+          const staff =
+            s.gridStaff.find((g) => g.id === s.currentGridStaffId)?.name ??
+            '网格员'
+          return {
+            ...s,
+            vehicles: s.vehicles.map((v) =>
+              v.id !== vehicleId
+                ? v
+                : {
+                    ...v,
+                    status: approve ? 'approved' : 'rejected',
+                    reviewNote: note?.trim() || undefined,
+                    reviewedAt: new Date().toISOString(),
+                    reviewedBy: staff,
+                    qrCode: approve
+                      ? `WX-VEH-${Date.now().toString().slice(-6)}`
+                      : v.qrCode,
+                  },
+            ),
+          }
+        })
+        return err
+      },
       removeVehicle: (vehicleId) =>
         patch((s) => ({
           ...s,

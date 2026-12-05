@@ -5,7 +5,6 @@ import { Button } from './ui'
 const residentNav = [
   { to: '/resident', end: true, label: '首页' },
   { to: '/resident/vehicle', label: '车辆' },
-  { to: '/resident/schedule', label: '作息' },
   { to: '/resident/safety', label: '安全签署' },
   { to: '/resident/appeal', label: '诉求' },
   { to: '/resident/points', label: '公益积分' },
@@ -28,8 +27,11 @@ export function AppShell() {
   const navigate = useNavigate()
   const isResident = state.role === 'resident'
   const nav = isResident ? residentNav : gridNav
+  const safetyGate =
+    isResident && currentResident && !currentResident.safetySigned
 
   const goHome = () => {
+    if (safetyGate) return
     navigate(isResident ? '/resident' : '/grid')
   }
 
@@ -40,7 +42,10 @@ export function AppShell() {
           <button
             type="button"
             onClick={goHome}
-            className="flex items-center gap-3 rounded-xl text-left transition hover:opacity-90"
+            disabled={safetyGate}
+            className={`flex items-center gap-3 rounded-xl text-left transition ${
+              safetyGate ? 'cursor-default' : 'hover:opacity-90'
+            }`}
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">
               温新
@@ -50,42 +55,60 @@ export function AppShell() {
                 温新公寓 · AI+社区治理
               </div>
               <div className="text-xs text-slate-500">
-                {isResident ? '住户服务端' : '网格治理端'}
+                {safetyGate
+                  ? '请先完成安全签署'
+                  : isResident
+                    ? '住户服务端'
+                    : '网格治理端'}
               </div>
             </div>
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 sm:inline-flex">
-              {isResident ? '住户登录' : '网格登录'}
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                navigate(isResident ? '/resident/mine' : '/grid')
-              }
-              className="hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white hover:text-brand-700 md:block"
-            >
-              <div>
-                当前：
-                {isResident
-                  ? `${currentResident.name} · ${currentResident.room}`
-                  : `${currentGridStaff.title}·${currentGridStaff.name}`}
-              </div>
-              <div className="text-[10px] text-brand-600">
-                {isResident ? '进入个人中心' : '返回工作台'}
-              </div>
-            </button>
-            <Button
-              variant="ghost"
-              className="text-xs"
-              onClick={() => {
-                if (confirm('确定恢复系统初始业务数据？当前登录状态将保留。'))
-                  resetDemo()
-              }}
-            >
-              恢复数据
-            </Button>
+            {safetyGate ? (
+              <span className="hidden rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900 sm:inline-flex">
+                签署后方可进入平台
+              </span>
+            ) : (
+              <span className="hidden rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 sm:inline-flex">
+                {isResident ? '住户登录' : '网格登录'}
+              </span>
+            )}
+            {!safetyGate ? (
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(isResident ? '/resident/mine' : '/grid')
+                }
+                className="hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white hover:text-brand-700 md:block"
+              >
+                <div>
+                  当前：
+                  {isResident
+                    ? `${currentResident.name} · ${currentResident.room}`
+                    : `${currentGridStaff.title}·${currentGridStaff.name}`}
+                </div>
+                <div className="text-[10px] text-brand-600">
+                  {isResident ? '进入个人中心' : '返回工作台'}
+                </div>
+              </button>
+            ) : (
+              <span className="hidden text-xs text-slate-500 md:inline">
+                {currentResident.name} · {currentResident.room}
+              </span>
+            )}
+            {!safetyGate ? (
+              <Button
+                variant="ghost"
+                className="text-xs"
+                onClick={() => {
+                  if (confirm('确定恢复系统初始业务数据？当前登录状态将保留。'))
+                    resetDemo()
+                }}
+              >
+                恢复数据
+              </Button>
+            ) : null}
             <Button
               variant="secondary"
               className="text-xs"
@@ -99,26 +122,28 @@ export function AppShell() {
           </div>
         </div>
 
-        <div className="border-t border-brand-100/80">
-          <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 lg:px-6">
-            {nav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${
-                    isActive
-                      ? 'bg-brand-600 text-white'
-                      : 'text-slate-600 hover:bg-white hover:text-brand-700'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+        {!safetyGate ? (
+          <div className="border-t border-brand-100/80">
+            <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 lg:px-6">
+              {nav.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${
+                      isActive
+                        ? 'bg-brand-600 text-white'
+                        : 'text-slate-600 hover:bg-white hover:text-brand-700'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">

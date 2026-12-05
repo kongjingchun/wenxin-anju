@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { Badge, Button, Card, PageHeader, Select } from '../../components/ui'
-import { formatDateTime } from '../../lib/format'
+import { formatDateTime, vehicleStatusMeta } from '../../lib/format'
 import { statusLabel } from '../../lib/aiClassify'
 import { useDemoStore } from '../../store/demoStore'
 
@@ -100,8 +100,8 @@ export function ResidentMine() {
             <Button variant="secondary" onClick={() => navigate('/resident/vehicle')}>
               我的车辆
             </Button>
-            <Button variant="secondary" onClick={() => navigate('/resident/schedule')}>
-              作息监测
+            <Button variant="secondary" onClick={() => navigate('/resident/appeal')}>
+              我的诉求
             </Button>
           </div>
         </Card>
@@ -124,19 +124,27 @@ export function ResidentMine() {
               </button>
             ) : (
               <div className="space-y-2">
-                {vehicles.map((v) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => navigate('/resident/vehicle')}
-                    className="w-full rounded-xl bg-slate-50 px-3 py-2 text-left text-sm transition hover:bg-brand-50"
-                  >
-                    <div className="font-medium">
-                      {v.plateNo} · {v.brand}
-                    </div>
-                    <div className="text-xs text-slate-500">{v.qrCode}</div>
-                  </button>
-                ))}
+                {vehicles.map((v) => {
+                  const st = vehicleStatusMeta(v.status)
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => navigate('/resident/vehicle')}
+                      className="w-full rounded-xl bg-slate-50 px-3 py-2 text-left text-sm transition hover:bg-brand-50"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium">
+                          {v.plateNo} · {v.brand}
+                        </span>
+                        <Badge className={st.className}>{st.text}</Badge>
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        {v.status === 'approved' ? v.qrCode : st.text}
+                      </div>
+                    </button>
+                  )
+                })}
               </div>
             )}
           </Card>

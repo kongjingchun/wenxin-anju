@@ -30,3 +30,13 @@ export function maskIdCard(idCard: string) {
   if (raw.length < 8) return raw
   return `${raw.slice(0, 4)}${'*'.repeat(Math.max(raw.length - 8, 4))}${raw.slice(-4)}`
 }
+
+export function vehicleStatusMeta(status: 'pending' | 'approved' | 'rejected') {
+  if (status === 'approved') {
+    return { text: '已通过', className: 'bg-emerald-100 text-emerald-800' }
+  }
+  if (status === 'rejected') {
+    return { text: '已驳回', className: 'bg-rose-100 text-rose-800' }
+  }
+  return { text: '待审核', className: 'bg-amber-100 text-amber-900' }
+}

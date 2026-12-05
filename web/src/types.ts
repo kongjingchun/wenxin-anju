@@ -42,6 +42,8 @@ export interface GridStaff {
   disabled?: boolean
 }
 
+export type VehicleStatus = 'pending' | 'approved' | 'rejected'
+
 export interface Vehicle {
   id: string
   residentId: string
@@ -49,6 +51,10 @@ export interface Vehicle {
   plateNo: string
   registeredAt: string
   qrCode: string
+  status: VehicleStatus
+  reviewNote?: string
+  reviewedAt?: string
+  reviewedBy?: string
 }
 
 export interface TimelineItem {

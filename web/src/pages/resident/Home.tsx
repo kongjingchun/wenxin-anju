@@ -9,7 +9,6 @@ const shortcuts = [
   { to: '/resident/vehicle', title: '车辆备案', desc: '电动车登记与二维码' },
   { to: '/resident/safety', title: '安全签署', desc: '阅读告知并电子签名' },
   { to: '/resident/points', title: '顺手公益', desc: '随手拍与积分兑换' },
-  { to: '/resident/schedule', title: '作息监测', desc: '门锁数据规律说明' },
   { to: '/resident/mine', title: '个人中心', desc: '档案与服务记录' },
 ]
 
@@ -18,9 +17,11 @@ export function ResidentHome() {
   const navigate = useNavigate()
   const myEvents = state.events.filter((e) => e.residentId === currentResident.id)
   const openEvents = myEvents.filter((e) => e.status !== 'archived')
-  const vehicleCount = state.vehicles.filter(
+  const myVehicles = state.vehicles.filter(
     (v) => v.residentId === currentResident.id,
-  ).length
+  )
+  const vehicleCount = myVehicles.filter((v) => v.status === 'approved').length
+  const pendingVehicles = myVehicles.filter((v) => v.status === 'pending').length
 
   return (
     <div>
@@ -35,7 +36,7 @@ export function ResidentHome() {
             <div className="text-sm text-brand-100">AI + 社区治理 · 场景落地</div>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">温新公寓</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-50/95">
-              围绕电动车安全、出入作息、安全承诺、接诉即办与公益积分，展示基层治理智能化路径。
+              围绕电动车安全、安全承诺、接诉即办与公益积分，展示基层治理智能化路径。
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <button
@@ -47,10 +48,10 @@ export function ResidentHome() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/resident/schedule')}
+                onClick={() => navigate('/resident/points')}
                 className="rounded-full bg-white/15 px-3 py-1 text-xs text-white transition hover:bg-white/25"
               >
-                未诉先办
+                顺手公益
               </button>
               <button
                 type="button"
@@ -141,9 +142,13 @@ export function ResidentHome() {
           onClick={() => navigate('/resident/appeal')}
         />
         <Stat
-          label="绑定车辆"
+          label="已备案车辆"
           value={vehicleCount}
-          hint="管理电动车备案"
+          hint={
+            pendingVehicles > 0
+              ? `${pendingVehicles} 辆待审核`
+              : '管理电动车备案'
+          }
           onClick={() => navigate('/resident/vehicle')}
         />
         <Stat

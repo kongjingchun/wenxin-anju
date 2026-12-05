@@ -7,7 +7,7 @@ function iso(offsetMs = 0) {
   return new Date(now + offsetMs).toISOString()
 }
 
-export const SEED_VERSION = 4
+export const SEED_VERSION = 5
 
 export function createSeedState(): DemoState {
   return {
@@ -84,6 +84,9 @@ export function createSeedState(): DemoState {
         plateNo: '浙A·D8327',
         registeredAt: iso(-40 * day),
         qrCode: 'WX-VEH-001-R1',
+        status: 'approved',
+        reviewedAt: iso(-39 * day),
+        reviewedBy: '陈芳',
       },
       {
         id: 'v2',
@@ -92,6 +95,9 @@ export function createSeedState(): DemoState {
         plateNo: '浙A·E1905',
         registeredAt: iso(-25 * day),
         qrCode: 'WX-VEH-002-R2',
+        status: 'approved',
+        reviewedAt: iso(-24 * day),
+        reviewedBy: '陈芳',
       },
       {
         id: 'v3',
@@ -100,6 +106,18 @@ export function createSeedState(): DemoState {
         plateNo: '浙A·F4412',
         registeredAt: iso(-18 * day),
         qrCode: 'WX-VEH-003-R3',
+        status: 'approved',
+        reviewedAt: iso(-17 * day),
+        reviewedBy: '周凯',
+      },
+      {
+        id: 'v4',
+        residentId: 'r1',
+        brand: '爱玛晴天',
+        plateNo: '浙A·G6608',
+        registeredAt: iso(-1 * day),
+        qrCode: 'WX-VEH-PENDING',
+        status: 'pending',
       },
     ],
     events: [

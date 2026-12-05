@@ -39,10 +39,11 @@ function ContentBody() {
 
 export function ResidentSafety() {
   const navigate = useNavigate()
-  const { currentResident, signSafety } = useDemoStore()
+  const { currentResident, signSafety, logout } = useDemoStore()
   const signed = currentResident.safetySigned
+  const mustSign = !signed
 
-  const [seconds, setSeconds] = useState(18)
+  const [seconds, setSeconds] = useState(5)
   const [atBottom, setAtBottom] = useState(false)
   const [checked, setChecked] = useState(false)
   const [drawing, setDrawing] = useState(false)
@@ -150,6 +151,7 @@ export function ResidentSafety() {
     }
     signSafety(canvas.toDataURL('image/png'))
     setTip(null)
+    navigate('/resident', { replace: true })
   }
 
   return (
@@ -159,7 +161,7 @@ export function ResidentSafety() {
         subtitle={
           signed
             ? '您已完成安全告知阅读与电子签署，下方可随时查阅签署内容与签名留档。'
-            : '请完整阅读安全告知（含倒计时与翻页到底），勾选确认后手写签名并提交承诺书。'
+            : '完成签署后方可进入平台服务。请完整阅读安全告知（含倒计时与翻页到底），勾选确认后手写签名并提交承诺书。'
         }
         extra={
           signed ? (
@@ -171,6 +173,26 @@ export function ResidentSafety() {
           )
         }
       />
+
+      {mustSign ? (
+        <Card className="mb-4 border-amber-200 bg-amber-50/90 p-4 text-sm text-amber-950">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p>
+              您尚未完成入住安全告知与承诺签署，签署前无法使用平台其他功能。如需稍后办理，可退出登录。
+            </p>
+            <Button
+              variant="secondary"
+              className="shrink-0"
+              onClick={() => {
+                logout()
+                navigate('/login', { replace: true })
+              }}
+            >
+              退出登录
+            </Button>
+          </div>
+        </Card>
+      ) : null}
 
       {signed ? (
         <Card className="mb-4 border-emerald-200 bg-emerald-50/80 p-4 text-sm text-emerald-900">
