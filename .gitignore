@@ -1,0 +1,13 @@
+.tools/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.local
+project.private.config.json
+web/.env*
+.env*

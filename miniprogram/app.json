@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/vehicle/vehicle",
+    "pages/appeal/appeal",
+    "pages/points/points",
+    "pages/mine/mine",
+    "pages/bind/bind"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1F4E3D",
+    "navigationBarTitleText": "温新公寓",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F6F4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7A8B84",
+    "selectedColor": "#1F4E3D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/vehicle/vehicle",
+        "text": "车辆",
+        "iconPath": "assets/tab/vehicle.png",
+        "selectedIconPath": "assets/tab/vehicle-active.png"
+      },
+      {
+        "pagePath": "pages/appeal/appeal",
+        "text": "诉求",
+        "iconPath": "assets/tab/appeal.png",
+        "selectedIconPath": "assets/tab/appeal-active.png"
+      },
+      {
+        "pagePath": "pages/points/points",
+        "text": "公益",
+        "iconPath": "assets/tab/points.png",
+        "selectedIconPath": "assets/tab/points-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

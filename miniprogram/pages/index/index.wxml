@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-brand">温新公寓</view>
+    <view class="hero-sub">新就业群体专属服务 · 轻量好用</view>
+    <view class="hero-user" wx:if="{{resident}}">
+      {{resident.name}} · {{resident.roomNo}}
+    </view>
+    <view class="hero-user" wx:else>尚未绑定住户身份</view>
+  </view>
+
+  <view class="card" wx:if="{{!resident}}">
+    <view class="section-title">先完成身份绑定</view>
+    <view class="section-desc">绑定后可查看车辆、提报诉求、参与公益积分</view>
+    <button class="btn-primary" bindtap="goBind">去绑定</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">常用服务</view>
+    <view class="section-desc">一级入口，少跳转</view>
+    <view class="grid">
+      <view class="grid-item" bindtap="goTab" data-path="/pages/vehicle/vehicle">
+        <view class="grid-icon">车</view>
+        <text>我的车辆</text>
+      </view>
+      <view class="grid-item" bindtap="goTab" data-path="/pages/appeal/appeal">
+        <view class="grid-icon">诉</view>
+        <text>诉求提报</text>
+      </view>
+      <view class="grid-item" bindtap="goTab" data-path="/pages/points/points">
+        <view class="grid-icon">益</view>
+        <text>顺手公益</text>
+      </view>
+      <view class="grid-item" bindtap="goTab" data-path="/pages/mine/mine">
+        <view class="grid-icon">我</view>
+        <text>个人中心</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">温馨提示</view>
+    <view class="tip-list">
+      <view class="tip-item">电动车请规范停放并完成备案</view>
+      <view class="tip-item">充电请使用园区指定充电设施</view>
+      <view class="tip-item">设施故障可随时在「诉求」一键提报</view>
+    </view>
+  </view>
+</view>

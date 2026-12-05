@@ -1,0 +1,129 @@
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useDemoStore } from '../store/demoStore'
+import { Button } from './ui'
+
+const residentNav = [
+  { to: '/resident', end: true, label: '首页' },
+  { to: '/resident/vehicle', label: '车辆' },
+  { to: '/resident/schedule', label: '作息' },
+  { to: '/resident/safety', label: '安全签署' },
+  { to: '/resident/appeal', label: '诉求' },
+  { to: '/resident/points', label: '公益积分' },
+  { to: '/resident/mine', label: '我的' },
+]
+
+const gridNav = [
+  { to: '/grid', end: true, label: '工作台' },
+  { to: '/grid/events', label: '事件处置' },
+  { to: '/grid/users', label: '用户管理' },
+  { to: '/grid/vehicle', label: '车辆台账' },
+  { to: '/grid/points', label: '积分运营' },
+  { to: '/grid/survey', label: '需求问卷' },
+  { to: '/grid/archive', label: '归档回头看' },
+]
+
+export function AppShell() {
+  const { state, resetDemo, logout, currentResident, currentGridStaff } =
+    useDemoStore()
+  const navigate = useNavigate()
+  const isResident = state.role === 'resident'
+  const nav = isResident ? residentNav : gridNav
+
+  const goHome = () => {
+    navigate(isResident ? '/resident' : '/grid')
+  }
+
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-40 border-b border-brand-200/80 bg-[#f7faf8]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
+          <button
+            type="button"
+            onClick={goHome}
+            className="flex items-center gap-3 rounded-xl text-left transition hover:opacity-90"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">
+              温新
+            </div>
+            <div>
+              <div className="text-sm font-semibold text-brand-800">
+                温新公寓 · AI+社区治理
+              </div>
+              <div className="text-xs text-slate-500">
+                {isResident ? '住户服务端' : '网格治理端'}
+              </div>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-2">
+            <span className="hidden rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 sm:inline-flex">
+              {isResident ? '住户登录' : '网格登录'}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                navigate(isResident ? '/resident/mine' : '/grid')
+              }
+              className="hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white hover:text-brand-700 md:block"
+            >
+              <div>
+                当前：
+                {isResident
+                  ? `${currentResident.name} · ${currentResident.room}`
+                  : `${currentGridStaff.title}·${currentGridStaff.name}`}
+              </div>
+              <div className="text-[10px] text-brand-600">
+                {isResident ? '进入个人中心' : '返回工作台'}
+              </div>
+            </button>
+            <Button
+              variant="ghost"
+              className="text-xs"
+              onClick={() => {
+                if (confirm('确定恢复系统初始业务数据？当前登录状态将保留。'))
+                  resetDemo()
+              }}
+            >
+              恢复数据
+            </Button>
+            <Button
+              variant="secondary"
+              className="text-xs"
+              onClick={() => {
+                logout()
+                navigate('/login')
+              }}
+            >
+              退出登录
+            </Button>
+          </div>
+        </div>
+
+        <div className="border-t border-brand-100/80">
+          <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 lg:px-6">
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${
+                    isActive
+                      ? 'bg-brand-600 text-white'
+                      : 'text-slate-600 hover:bg-white hover:text-brand-700'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
+        <Outlet />
+      </main>
+    </div>
+  )
+}
