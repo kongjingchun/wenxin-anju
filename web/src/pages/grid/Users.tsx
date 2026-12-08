@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   Card,
+  ConfirmDialog,
   Empty,
   Field,
   Input,
@@ -57,6 +58,13 @@ export function GridUsers() {
   const [residentForm, setResidentForm] = useState(emptyResidentForm)
   const [staffForm, setStaffForm] = useState(emptyStaffForm)
   const [formError, setFormError] = useState<string | null>(null)
+  const [confirmBox, setConfirmBox] = useState<{
+    title: string
+    message: string
+    confirmText: string
+    tone: 'danger' | 'primary' | 'warning'
+    onConfirm: () => void
+  } | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -230,39 +238,70 @@ export function GridUsers() {
 
   const onDeleteResident = (r: Resident) => {
     const count = vehicleCount(r.id)
-    const tip =
-      count > 0
-        ? `确定删除住户「${r.name}」？其名下 ${count} 辆电动车备案将一并清除。`
-        : `确定删除住户「${r.name}」？`
-    if (!confirm(tip)) return
-    const err = removeResident(r.id)
-    setMsg(err ?? `已删除住户 ${r.name}`)
+    setConfirmBox({
+      title: '删除住户',
+      message:
+        count > 0
+          ? `确定删除住户「${r.name}」？其名下 ${count} 辆电动车备案将一并清除，此操作不可恢复。`
+          : `确定删除住户「${r.name}」？删除后将无法恢复。`,
+      confirmText: '确认删除',
+      tone: 'danger',
+      onConfirm: () => {
+        const err = removeResident(r.id)
+        setMsg(err ?? `已删除住户 ${r.name}`)
+        setConfirmBox(null)
+      },
+    })
   }
 
   const onToggleResident = (r: Resident) => {
     const next = !r.disabled
-    const tip = next
-      ? `确定禁用住户「${r.name}」？禁用后将无法登录。`
-      : `确定启用住户「${r.name}」？`
-    if (!confirm(tip)) return
-    const err = setResidentDisabled(r.id, next)
-    setMsg(err ?? (next ? `已禁用住户 ${r.name}` : `已启用住户 ${r.name}`))
+    setConfirmBox({
+      title: next ? '禁用住户' : '启用住户',
+      message: next
+        ? `确定禁用住户「${r.name}」？禁用后该账号将无法登录平台。`
+        : `确定启用住户「${r.name}」？启用后可正常登录使用。`,
+      confirmText: next ? '确认禁用' : '确认启用',
+      tone: next ? 'warning' : 'primary',
+      onConfirm: () => {
+        const err = setResidentDisabled(r.id, next)
+        setMsg(err ?? (next ? `已禁用住户 ${r.name}` : `已启用住户 ${r.name}`))
+        setConfirmBox(null)
+      },
+    })
   }
 
   const onDeleteStaff = (g: GridStaff) => {
-    if (!confirm(`确定删除管理员「${g.name}」？`)) return
-    const err = removeGridStaff(g.id)
-    setMsg(err ?? `已删除管理员 ${g.name}`)
+    setConfirmBox({
+      title: '删除管理员',
+      message: `确定删除管理员「${g.name}」？删除后该账号将无法登录，此操作不可恢复。`,
+      confirmText: '确认删除',
+      tone: 'danger',
+      onConfirm: () => {
+        const err = removeGridStaff(g.id)
+        setMsg(err ?? `已删除管理员 ${g.name}`)
+        setConfirmBox(null)
+      },
+    })
   }
 
   const onToggleStaff = (g: GridStaff) => {
     const next = !g.disabled
-    const tip = next
-      ? `确定禁用管理员「${g.name}」？禁用后将无法登录。`
-      : `确定启用管理员「${g.name}」？`
-    if (!confirm(tip)) return
-    const err = setGridStaffDisabled(g.id, next)
-    setMsg(err ?? (next ? `已禁用管理员 ${g.name}` : `已启用管理员 ${g.name}`))
+    setConfirmBox({
+      title: next ? '禁用管理员' : '启用管理员',
+      message: next
+        ? `确定禁用管理员「${g.name}」？禁用后该账号将无法登录管理端。`
+        : `确定启用管理员「${g.name}」？启用后可正常登录管理端。`,
+      confirmText: next ? '确认禁用' : '确认启用',
+      tone: next ? 'warning' : 'primary',
+      onConfirm: () => {
+        const err = setGridStaffDisabled(g.id, next)
+        setMsg(
+          err ?? (next ? `已禁用管理员 ${g.name}` : `已启用管理员 ${g.name}`),
+        )
+        setConfirmBox(null)
+      },
+    })
   }
 
   return (
@@ -698,6 +737,16 @@ export function GridUsers() {
           </div>
         </div>
       ) : null}
+
+      <ConfirmDialog
+        open={!!confirmBox}
+        title={confirmBox?.title ?? ''}
+        message={confirmBox?.message ?? ''}
+        confirmText={confirmBox?.confirmText}
+        tone={confirmBox?.tone}
+        onCancel={() => setConfirmBox(null)}
+        onConfirm={() => confirmBox?.onConfirm()}
+      />
     </div>
   )
 }

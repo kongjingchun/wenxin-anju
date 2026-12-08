@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useDemoStore } from '../store/demoStore'
-import { Button } from './ui'
+import { Button, ConfirmDialog } from './ui'
 
 const residentNav = [
   { to: '/resident', end: true, label: '首页' },
@@ -32,6 +32,7 @@ export function AppShell() {
   const nav = isResident ? residentNav : gridNav
   const safetyGate =
     isResident && currentResident && !currentResident.safetySigned
+  const [resetConfirm, setResetConfirm] = useState(false)
 
   useEffect(() => {
     document.body.classList.toggle('theme-admin', isAdmin)
@@ -135,10 +136,7 @@ export function AppShell() {
               <Button
                 variant="ghost"
                 className="text-xs"
-                onClick={() => {
-                  if (confirm('确定恢复系统初始业务数据？当前登录状态将保留。'))
-                    resetDemo()
-                }}
+                onClick={() => setResetConfirm(true)}
               >
                 恢复数据
               </Button>
@@ -195,6 +193,19 @@ export function AppShell() {
       <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
         <Outlet />
       </main>
+
+      <ConfirmDialog
+        open={resetConfirm}
+        title="恢复初始数据"
+        message="确定恢复系统初始业务数据？当前登录状态将保留，其余演示数据会回到初始状态。"
+        confirmText="确认恢复"
+        tone="warning"
+        onCancel={() => setResetConfirm(false)}
+        onConfirm={() => {
+          resetDemo()
+          setResetConfirm(false)
+        }}
+      />
     </div>
   )
 }

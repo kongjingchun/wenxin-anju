@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   Card,
+  ConfirmDialog,
   Empty,
   Field,
   Input,
@@ -28,6 +29,10 @@ export function GridVehicle() {
   const [msg, setMsg] = useState<string | null>(null)
   const [rejectId, setRejectId] = useState<string | null>(null)
   const [rejectNote, setRejectNote] = useState('')
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: string
+    plate: string
+  } | null>(null)
 
   useEffect(() => {
     if (!openAdd) return
@@ -107,9 +112,14 @@ export function GridVehicle() {
   }
 
   const onDelete = (id: string, plate: string) => {
-    if (!confirm(`确定删除电动车「${plate}」的备案记录？`)) return
-    removeVehicle(id)
-    setMsg(`已删除车牌 ${plate}`)
+    setDeleteTarget({ id, plate })
+  }
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return
+    removeVehicle(deleteTarget.id)
+    setMsg(`已删除车牌 ${deleteTarget.plate}`)
+    setDeleteTarget(null)
   }
 
   return (
@@ -357,6 +367,16 @@ export function GridVehicle() {
           </div>
         </div>
       ) : null}
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        title="删除车辆备案"
+        message={`确定删除电动车「${deleteTarget?.plate ?? ''}」的备案记录？删除后不可恢复。`}
+        confirmText="确认删除"
+        tone="danger"
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={confirmDelete}
+      />
     </div>
   )
 }

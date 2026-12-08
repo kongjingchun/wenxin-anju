@@ -1,4 +1,10 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
+import {
+  useEffect,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+} from 'react'
 
 export function Card({
   children,
@@ -173,5 +179,96 @@ export function Field({
       <span className="text-sm font-medium text-slate-700">{label}</span>
       {children}
     </label>
+  )
+}
+
+/** 删除 / 禁用等操作的统一确认弹窗 */
+export function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmText = '确定',
+  cancelText = '取消',
+  tone = 'danger',
+  onConfirm,
+  onCancel,
+}: {
+  open: boolean
+  title: string
+  message: string
+  confirmText?: string
+  cancelText?: string
+  tone?: 'danger' | 'primary' | 'warning'
+  onConfirm: () => void
+  onCancel: () => void
+}) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCancel()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onCancel])
+
+  if (!open) return null
+
+  const confirmVariant =
+    tone === 'danger' ? 'danger' : tone === 'warning' ? 'primary' : 'primary'
+  const iconWrap =
+    tone === 'danger'
+      ? 'bg-rose-100 text-rose-700'
+      : tone === 'warning'
+        ? 'bg-amber-100 text-amber-800'
+        : 'bg-brand-100 text-brand-800'
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4"
+      onClick={onCancel}
+    >
+      <div
+        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-dialog-title"
+      >
+        <div className="flex gap-3">
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${iconWrap}`}
+          >
+            !
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3
+              id="confirm-dialog-title"
+              className="text-lg font-semibold text-brand-800"
+            >
+              {title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              {message}
+            </p>
+          </div>
+        </div>
+        <div className="mt-5 flex justify-end gap-2">
+          <Button variant="secondary" onClick={onCancel}>
+            {cancelText}
+          </Button>
+          <Button
+            variant={confirmVariant}
+            className={
+              tone === 'warning'
+                ? 'bg-amber-600 text-white hover:bg-amber-700'
+                : ''
+            }
+            onClick={onConfirm}
+          >
+            {confirmText}
+          </Button>
+        </div>
+      </div>
+    </div>
   )
 }
