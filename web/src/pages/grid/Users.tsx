@@ -30,7 +30,7 @@ const emptyStaffForm = {
   name: '',
   gender: '女' as '男' | '女',
   phone: '',
-  title: '网格员',
+  title: '管理员',
   account: '',
 }
 
@@ -75,7 +75,8 @@ export function GridUsers() {
         r.name.toLowerCase().includes(k) ||
         r.room.toLowerCase().includes(k) ||
         r.unit.toLowerCase().includes(k) ||
-        r.phoneMasked.toLowerCase().includes(k),
+        (r.phone || r.phoneMasked).toLowerCase().includes(k) ||
+        (r.phone || '').replace(/\D/g, '').includes(k.replace(/\D/g, '')),
     )
   }, [keyword, state.residents])
 
@@ -87,7 +88,8 @@ export function GridUsers() {
         g.name.toLowerCase().includes(k) ||
         g.account.toLowerCase().includes(k) ||
         g.title.toLowerCase().includes(k) ||
-        g.phoneMasked.toLowerCase().includes(k),
+        (g.phone || g.phoneMasked).toLowerCase().includes(k) ||
+        (g.phone || '').replace(/\D/g, '').includes(k.replace(/\D/g, '')),
     )
   }, [keyword, state.gridStaff])
 
@@ -109,7 +111,7 @@ export function GridUsers() {
     setResidentForm({
       name: r.name,
       gender: r.gender,
-      phone: '',
+      phone: r.phone || '',
       room: r.room,
       unit: r.unit,
       idCard: '',
@@ -124,7 +126,7 @@ export function GridUsers() {
     setStaffForm({
       name: g.name,
       gender: g.gender,
-      phone: '',
+      phone: g.phone || '',
       title: g.title,
       account: g.account,
     })
@@ -167,7 +169,9 @@ export function GridUsers() {
       unit: residentForm.unit.trim(),
     }
     if (residentForm.phone.trim()) {
-      patch.phoneMasked = maskPhone(residentForm.phone)
+      const phoneDigits = residentForm.phone.replace(/\D/g, '')
+      patch.phone = phoneDigits
+      patch.phoneMasked = maskPhone(phoneDigits)
     }
     if (residentForm.idCard.trim()) {
       patch.idCardMasked = maskIdCard(residentForm.idCard)
@@ -200,18 +204,20 @@ export function GridUsers() {
         return
       }
       setOpen(false)
-      setMsg(`已新增网格员 ${result.name}（账号 ${result.account}）`)
+      setMsg(`已新增管理员 ${result.name}（账号 ${result.account}）`)
       return
     }
     if (!editingId) return
     const patch: Partial<GridStaff> = {
       name: staffForm.name.trim(),
       gender: staffForm.gender,
-      title: staffForm.title.trim() || '网格员',
+      title: staffForm.title.trim() || '管理员',
       account: staffForm.account.trim().toLowerCase(),
     }
     if (staffForm.phone.trim()) {
-      patch.phoneMasked = maskPhone(staffForm.phone)
+      const phoneDigits = staffForm.phone.replace(/\D/g, '')
+      patch.phone = phoneDigits
+      patch.phoneMasked = maskPhone(phoneDigits)
     }
     const err = updateGridStaff(editingId, patch)
     if (err) {
@@ -219,7 +225,7 @@ export function GridUsers() {
       return
     }
     setOpen(false)
-    setMsg(`已更新网格员 ${staffForm.name.trim()}`)
+    setMsg(`已更新管理员 ${staffForm.name.trim()}`)
   }
 
   const onDeleteResident = (r: Resident) => {
@@ -244,26 +250,26 @@ export function GridUsers() {
   }
 
   const onDeleteStaff = (g: GridStaff) => {
-    if (!confirm(`确定删除网格员「${g.name}」？`)) return
+    if (!confirm(`确定删除管理员「${g.name}」？`)) return
     const err = removeGridStaff(g.id)
-    setMsg(err ?? `已删除网格员 ${g.name}`)
+    setMsg(err ?? `已删除管理员 ${g.name}`)
   }
 
   const onToggleStaff = (g: GridStaff) => {
     const next = !g.disabled
     const tip = next
-      ? `确定禁用网格员「${g.name}」？禁用后将无法登录。`
-      : `确定启用网格员「${g.name}」？`
+      ? `确定禁用管理员「${g.name}」？禁用后将无法登录。`
+      : `确定启用管理员「${g.name}」？`
     if (!confirm(tip)) return
     const err = setGridStaffDisabled(g.id, next)
-    setMsg(err ?? (next ? `已禁用网格员 ${g.name}` : `已启用网格员 ${g.name}`))
+    setMsg(err ?? (next ? `已禁用管理员 ${g.name}` : `已启用管理员 ${g.name}`))
   }
 
   return (
     <div>
       <PageHeader
         title="用户管理"
-        subtitle="管理住户与网格员账号：支持新增、编辑、禁用与删除。"
+        subtitle="管理住户与管理员账号：支持新增、编辑、禁用与删除。"
         extra={
           <Button variant="secondary" onClick={() => navigate('/grid')}>
             返回工作台
@@ -306,7 +312,7 @@ export function GridUsers() {
                 setKeyword('')
               }}
             >
-              网格员（{state.gridStaff.length}）
+              管理员（{state.gridStaff.length}）
             </button>
           </div>
           <Input
@@ -320,7 +326,7 @@ export function GridUsers() {
             onChange={(e) => setKeyword(e.target.value)}
           />
           <Button onClick={openCreate}>
-            {tab === 'resident' ? '新增住户' : '新增网格员'}
+            {tab === 'resident' ? '新增住户' : '新增管理员'}
           </Button>
         </div>
 
@@ -359,7 +365,9 @@ export function GridUsers() {
                       <td className="px-2 py-3">{r.gender}</td>
                       <td className="px-2 py-3">{r.room}</td>
                       <td className="px-2 py-3">{r.unit}</td>
-                      <td className="px-2 py-3">{r.phoneMasked}</td>
+                      <td className="whitespace-nowrap px-2 py-3">
+                        {r.phone || r.phoneMasked}
+                      </td>
                       <td className="px-2 py-3">{r.idCardMasked}</td>
                       <td className="px-2 py-3">
                         {r.disabled ? (
@@ -415,7 +423,7 @@ export function GridUsers() {
             </div>
           )
         ) : staffList.length === 0 ? (
-          <Empty text="无匹配网格员" />
+          <Empty text="无匹配管理员" />
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
@@ -449,7 +457,9 @@ export function GridUsers() {
                     <td className="px-2 py-3">{g.gender}</td>
                     <td className="px-2 py-3">{g.title}</td>
                     <td className="px-2 py-3">{g.account}</td>
-                    <td className="px-2 py-3">{g.phoneMasked}</td>
+                    <td className="whitespace-nowrap px-2 py-3">
+                      {g.phone || g.phoneMasked}
+                    </td>
                     <td className="px-2 py-3">
                       {g.disabled ? (
                         <Badge className="bg-rose-100 text-rose-800">已禁用</Badge>
@@ -511,12 +521,12 @@ export function GridUsers() {
                       ? '新增住户'
                       : '编辑住户'
                     : mode === 'create'
-                      ? '新增网格员'
-                      : '编辑网格员'}
+                      ? '新增管理员'
+                      : '编辑管理员'}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
                   {tab === 'grid'
-                    ? '登录账号用于网格端登录；手机号将脱敏存档'
+                    ? '登录账号用于管理端登录；手机号将脱敏存档'
                     : mode === 'edit'
                       ? '手机号、身份证留空则保持原脱敏信息不变'
                       : '手机号与身份证将按规则脱敏存档'}
@@ -643,7 +653,7 @@ export function GridUsers() {
                     onChange={(e) =>
                       setStaffForm((f) => ({ ...f, title: e.target.value }))
                     }
-                    placeholder="网格员 / 网格长"
+                    placeholder="管理员"
                   />
                 </Field>
                 <Field label="登录账号">

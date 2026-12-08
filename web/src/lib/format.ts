@@ -40,3 +40,16 @@ export function vehicleStatusMeta(status: 'pending' | 'approved' | 'rejected') {
   }
   return { text: '待审核', className: 'bg-amber-100 text-amber-900' }
 }
+
+/** 公益积分提交状态中文 */
+export function pointsStatusLabel(
+  status: 'pending' | 'approved' | 'rejected' | 'redeemed',
+) {
+  const map = {
+    pending: '待审核',
+    approved: '已通过',
+    rejected: '已驳回',
+    redeemed: '已兑换',
+  } as const
+  return map[status] ?? status
+}

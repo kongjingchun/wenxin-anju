@@ -1,7 +1,7 @@
 export type Role = 'resident' | 'grid'
 
 export type EventSource =
-  | '网格员巡查'
+  | '管理员巡查'
   | '居民上报'
   | '微信群'
   | '12345热线'
@@ -21,6 +21,9 @@ export interface Resident {
   id: string
   name: string
   gender: '男' | '女'
+  /** 完整手机号（管理端可见） */
+  phone: string
+  /** 脱敏展示（住户端等） */
   phoneMasked: string
   room: string
   unit: string
@@ -36,6 +39,8 @@ export interface GridStaff {
   id: string
   name: string
   gender: '男' | '女'
+  /** 完整手机号（管理端可见） */
+  phone: string
   phoneMasked: string
   title: string
   account: string
@@ -87,6 +92,9 @@ export interface AppealEvent {
   followupNote?: string
   archivedAt?: string
   reviewed?: boolean
+  /** 当前负责处置的管理员 */
+  assigneeId?: string
+  assigneeName?: string
   timeline: TimelineItem[]
 }
 
@@ -97,6 +105,8 @@ export interface PointsSubmission {
   type: 'photo' | 'checkin'
   title: string
   description: string
+  /** 随手拍图片（data URL） */
+  imageDataUrl?: string
   createdAt: string
   status: 'pending' | 'approved' | 'rejected' | 'redeemed'
   points?: number
@@ -126,7 +136,11 @@ export interface Survey {
   title: string
   description: string
   publishedAt: string
-  options: { label: string; votes: number }[]
+  options: { label: string; votes: number; isOther?: boolean }[]
+  /** 住户 id → 已选选项下标，用于限制一人一票 */
+  votesByResidentId: Record<string, number>
+  /** 选择「其他」时填写的意见 */
+  otherTextByResidentId: Record<string, string>
   active: boolean
 }
 

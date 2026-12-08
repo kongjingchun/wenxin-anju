@@ -7,6 +7,7 @@ import { ResidentHome } from './pages/resident/Home'
 import { ResidentVehicle } from './pages/resident/Vehicle'
 import { ResidentSafety } from './pages/resident/Safety'
 import { ResidentAppeal } from './pages/resident/Appeal'
+import { ResidentSurvey } from './pages/resident/Survey'
 import { ResidentPoints } from './pages/resident/Points'
 import { ResidentMine } from './pages/resident/Mine'
 import { GridDashboard } from './pages/grid/Dashboard'
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="resident/vehicle" element={<ResidentVehicle />} />
           <Route path="resident/safety" element={<ResidentSafety />} />
           <Route path="resident/appeal" element={<ResidentAppeal />} />
+          <Route path="resident/survey" element={<ResidentSurvey />} />
           <Route path="resident/points" element={<ResidentPoints />} />
           <Route path="resident/mine" element={<ResidentMine />} />
           <Route path="grid" element={<GridDashboard />} />

@@ -16,7 +16,6 @@ export function ResidentVehicle() {
   const list = state.vehicles.filter((v) => v.residentId === currentResident.id)
   const [brand, setBrand] = useState('')
   const [plateNo, setPlateNo] = useState('')
-  const [copied, setCopied] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
   const onSubmit = (e: FormEvent) => {
@@ -34,14 +33,14 @@ export function ResidentVehicle() {
     addVehicle({ brand: brand.trim(), plateNo: plateNo.trim() })
     setBrand('')
     setPlateNo('')
-    setMsg('已提交备案申请，请等待网格管理员审核')
+    setMsg('已提交备案申请，请等待管理员审核')
   }
 
   return (
     <div>
       <PageHeader
         title="住户车辆安全管理"
-        subtitle="提交电动车品牌与车牌号后进入审核；网格管理员通过后发放专属二维码，方可现场核验。"
+        subtitle="提交电动车品牌与车牌号后进入审核，管理员通过后完成备案。"
       />
 
       {msg ? (
@@ -56,100 +55,46 @@ export function ResidentVehicle() {
           {list.length === 0 ? (
             <Empty text="暂无备案车辆，请在右侧提交申请" />
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {list.map((v) => {
                 const st = vehicleStatusMeta(v.status)
                 return (
                   <div
                     key={v.id}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-brand-50/40 p-4"
+                    className="rounded-2xl border border-brand-100 bg-brand-50/40 px-4 py-3"
                   >
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="text-lg font-semibold text-brand-800">
-                          {v.plateNo}
-                        </div>
-                        <Badge className={st.className}>{st.text}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="text-lg font-semibold text-brand-800">
+                        {v.plateNo}
                       </div>
-                      <div className="mt-1 text-sm text-slate-600">{v.brand}</div>
-                      <div className="mt-2 text-xs text-slate-400">
-                        提交时间 {formatDateTime(v.registeredAt)}
-                      </div>
-                      {v.status === 'pending' ? (
-                        <p className="mt-2 text-sm text-amber-800">
-                          备案申请审核中，通过后将生成专属二维码。
-                        </p>
-                      ) : null}
-                      {v.status === 'rejected' ? (
-                        <p className="mt-2 text-sm text-rose-700">
-                          未通过
-                          {v.reviewNote ? `：${v.reviewNote}` : ''}
-                          {v.reviewedBy ? `（审核人：${v.reviewedBy}）` : ''}
-                          。可修改信息后重新提交。
-                        </p>
-                      ) : null}
-                      {v.status === 'approved' ? (
-                        <>
-                          <div className="mt-1 text-xs text-slate-400">
-                            审核通过
-                            {v.reviewedAt
-                              ? ` · ${formatDateTime(v.reviewedAt)}`
-                              : ''}
-                            {v.reviewedBy ? ` · ${v.reviewedBy}` : ''}
-                          </div>
-                          <button
-                            type="button"
-                            className="mt-2"
-                            onClick={() => {
-                              void navigator.clipboard?.writeText(v.qrCode)
-                              setCopied(v.id)
-                              window.setTimeout(() => setCopied(null), 1500)
-                            }}
-                          >
-                            <Badge className="bg-white text-brand-700 ring-1 ring-brand-100 hover:bg-brand-50">
-                              二维码：{v.qrCode}
-                              {copied === v.id ? ' · 已复制' : ' · 点击复制'}
-                            </Badge>
-                          </button>
-                        </>
-                      ) : null}
+                      <Badge className={st.className}>{st.text}</Badge>
                     </div>
+                    <div className="mt-1 text-sm text-slate-600">{v.brand}</div>
+                    <div className="mt-2 text-xs text-slate-400">
+                      提交时间 {formatDateTime(v.registeredAt)}
+                    </div>
+                    {v.status === 'pending' ? (
+                      <p className="mt-2 text-sm text-amber-800">
+                        备案申请审核中，请耐心等待管理员处理。
+                      </p>
+                    ) : null}
+                    {v.status === 'rejected' ? (
+                      <p className="mt-2 text-sm text-rose-700">
+                        未通过
+                        {v.reviewNote ? `：${v.reviewNote}` : ''}
+                        {v.reviewedBy ? `（审核人：${v.reviewedBy}）` : ''}
+                        。可修改信息后重新提交。
+                      </p>
+                    ) : null}
                     {v.status === 'approved' ? (
-                      <button
-                        type="button"
-                        className="flex h-28 w-28 flex-col items-center justify-center rounded-xl bg-white ring-1 ring-brand-100 transition hover:ring-brand-400"
-                        title="点击复制二维码编号"
-                        onClick={() => {
-                          void navigator.clipboard?.writeText(v.qrCode)
-                          setCopied(v.id)
-                          window.setTimeout(() => setCopied(null), 1500)
-                        }}
-                      >
-                        <div
-                          className="grid h-16 w-16 grid-cols-4 grid-rows-4 gap-0.5"
-                          aria-hidden
-                        >
-                          {Array.from({ length: 16 }).map((_, i) => (
-                            <div
-                              key={i}
-                              className={`${
-                                (v.qrCode.charCodeAt(i % v.qrCode.length) + i) %
-                                2
-                                  ? 'bg-brand-800'
-                                  : 'bg-brand-100'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <div className="mt-2 text-[10px] text-slate-400">
-                          {copied === v.id ? '已复制' : '点击复制'}
-                        </div>
-                      </button>
-                    ) : (
-                      <div className="flex h-28 w-28 items-center justify-center rounded-xl bg-slate-50 text-center text-xs text-slate-400 ring-1 ring-slate-100">
-                        {v.status === 'pending' ? '审核中' : '未通过'}
+                      <div className="mt-1 text-xs text-slate-400">
+                        审核通过
+                        {v.reviewedAt
+                          ? ` · ${formatDateTime(v.reviewedAt)}`
+                          : ''}
+                        {v.reviewedBy ? ` · ${v.reviewedBy}` : ''}
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 )
               })}
@@ -171,7 +116,7 @@ export function ResidentVehicle() {
               <Input
                 value={plateNo}
                 onChange={(e) => setPlateNo(e.target.value)}
-                placeholder="如：浙A·D8327"
+                placeholder="如：京A·D8327"
               />
             </Field>
             <Button type="submit" className="w-full">
@@ -179,7 +124,7 @@ export function ResidentVehicle() {
             </Button>
           </form>
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            提交后由网格管理员审核；通过后系统生成专属二维码，用于现场核验。
+            提交后由管理员审核，通过后即完成车辆备案。
           </p>
         </Card>
       </div>

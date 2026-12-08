@@ -26,7 +26,7 @@ export function GridSurvey() {
       .split('\n')
       .map((s) => s.trim())
       .filter(Boolean)
-    if (!title.trim() || opts.length < 2) return
+    if (!title.trim() || opts.length < 1) return
     publishSurvey({
       title: title.trim(),
       description: description.trim(),
@@ -34,7 +34,7 @@ export function GridSurvey() {
     })
     setTitle('')
     setDescription('')
-    setMsg('问卷已发布，住户登录后可在「诉求」页参与投票')
+    setMsg('问卷已发布（自动包含「其他」填写项），住户可在「需求问卷」页提交')
   }
 
   return (
@@ -75,6 +75,9 @@ export function GridSurvey() {
                 onChange={(e) => setOptions(e.target.value)}
               />
             </Field>
+            <p className="text-xs text-slate-500">
+              发布后将自动追加「其他」选项，住户可填写不同意见。
+            </p>
             <Button type="submit" className="w-full">
               发布
             </Button>
@@ -88,32 +91,69 @@ export function GridSurvey() {
           ) : (
             <div className="space-y-4">
               {state.surveys.map((survey) => {
-                const total = survey.options.reduce((a, b) => a + b.votes, 0) || 1
+                const total =
+                  survey.options.reduce((a, b) => a + b.votes, 0) || 1
+                const otherTexts = Object.entries(
+                  survey.otherTextByResidentId ?? {},
+                )
                 return (
-                  <div key={survey.id} className="rounded-2xl bg-brand-50/60 p-4">
-                    <div className="font-medium text-brand-800">{survey.title}</div>
-                    <div className="mt-1 text-xs text-slate-500">
-                      发布于 {formatDateTime(survey.publishedAt)} · 共 {total} 票
+                  <div
+                    key={survey.id}
+                    className="rounded-2xl bg-brand-50/60 p-4"
+                  >
+                    <div className="font-medium text-brand-800">
+                      {survey.title}
                     </div>
-                    <p className="mt-2 text-sm text-slate-600">{survey.description}</p>
+                    <div className="mt-1 text-xs text-slate-500">
+                      发布于 {formatDateTime(survey.publishedAt)} · 共 {total}{' '}
+                      票
+                    </div>
+                    <p className="mt-2 text-sm text-slate-600">
+                      {survey.description}
+                    </p>
                     <div className="mt-3 space-y-2">
                       {survey.options.map((opt) => (
                         <div key={opt.label}>
                           <div className="mb-1 flex justify-between text-sm">
                             <span>{opt.label}</span>
                             <span>
-                              {opt.votes}（{Math.round((opt.votes / total) * 100)}%）
+                              {opt.votes}（
+                              {Math.round((opt.votes / total) * 100)}%）
                             </span>
                           </div>
                           <div className="h-2 rounded-full bg-white">
                             <div
                               className="h-2 rounded-full bg-brand-500"
-                              style={{ width: `${(opt.votes / total) * 100}%` }}
+                              style={{
+                                width: `${(opt.votes / total) * 100}%`,
+                              }}
                             />
                           </div>
                         </div>
                       ))}
                     </div>
+                    {otherTexts.length > 0 ? (
+                      <div className="mt-3 rounded-xl bg-white/80 p-3">
+                        <div className="text-sm font-medium text-brand-800">
+                          「其他」意见汇总
+                        </div>
+                        <ul className="mt-2 space-y-1 text-sm text-slate-600">
+                          {otherTexts.map(([residentId, text]) => {
+                            const name =
+                              state.residents.find((r) => r.id === residentId)
+                                ?.name ?? residentId
+                            return (
+                              <li key={residentId}>
+                                <span className="font-medium text-slate-700">
+                                  {name}：
+                                </span>
+                                {text}
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                    ) : null}
                   </div>
                 )
               })}

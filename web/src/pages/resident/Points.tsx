@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Badge,
@@ -10,7 +10,7 @@ import {
   PageHeader,
   Textarea,
 } from '../../components/ui'
-import { formatDateTime } from '../../lib/format'
+import { formatDateTime, pointsStatusLabel } from '../../lib/format'
 import { useDemoStore } from '../../store/demoStore'
 
 export function ResidentPoints() {
@@ -30,14 +30,44 @@ export function ResidentPoints() {
   )
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [imageDataUrl, setImageDataUrl] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const onPickImage = (file: File | null) => {
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      setMsg('请选择图片文件')
+      return
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setMsg('图片请控制在 3MB 以内')
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      setImageDataUrl(String(reader.result))
+      setMsg(null)
+    }
+    reader.readAsDataURL(file)
+  }
 
   const onPhoto = (e: FormEvent) => {
     e.preventDefault()
     if (!title.trim()) return
-    submitPhoto({ title: title.trim(), description: description.trim() })
+    if (!imageDataUrl) {
+      setMsg('请添加随手拍图片后再提交')
+      return
+    }
+    submitPhoto({
+      title: title.trim(),
+      description: description.trim(),
+      imageDataUrl,
+    })
     setTitle('')
     setDescription('')
+    setImageDataUrl(null)
+    if (fileRef.current) fileRef.current.value = ''
     setMsg('随手拍已提交，等待社区现场核实后发放积分')
   }
 
@@ -51,7 +81,10 @@ export function ResidentPoints() {
             <Badge className="bg-brand-100 text-brand-800">
               当前积分 {currentResident.points}
             </Badge>
-            <Button variant="secondary" onClick={() => navigate('/resident/mine')}>
+            <Button
+              variant="secondary"
+              onClick={() => navigate('/resident/mine')}
+            >
               个人中心
             </Button>
           </div>
@@ -83,6 +116,39 @@ export function ResidentPoints() {
                 placeholder="简要描述位置与情况"
               />
             </Field>
+            <Field label="现场照片">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                className="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-800 hover:file:bg-brand-200"
+                onChange={(e) => onPickImage(e.target.files?.[0] ?? null)}
+              />
+            </Field>
+            {imageDataUrl ? (
+              <div className="relative overflow-hidden rounded-xl border border-brand-100">
+                <img
+                  src={imageDataUrl}
+                  alt="随手拍预览"
+                  className="max-h-48 w-full object-cover"
+                />
+                <button
+                  type="button"
+                  className="absolute right-2 top-2 rounded-lg bg-white/90 px-2 py-1 text-xs text-slate-600"
+                  onClick={() => {
+                    setImageDataUrl(null)
+                    if (fileRef.current) fileRef.current.value = ''
+                  }}
+                >
+                  移除
+                </button>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">
+                可拍照或从相册选择图片（建议 3MB 以内）
+              </p>
+            )}
             <Button type="submit">提交审核</Button>
           </form>
           <div className="mt-6">
@@ -116,7 +182,10 @@ export function ResidentPoints() {
                   variant="secondary"
                   onClick={() => {
                     const err = redeemItem(item.id)
-                    setMsg(err ?? `已申请兑换「${item.name}」，请前往社区/物业点位领取`)
+                    setMsg(
+                      err ??
+                        `已申请兑换「${item.name}」，请前往社区/物业点位领取`,
+                    )
                   }}
                 >
                   兑换
@@ -133,11 +202,26 @@ export function ResidentPoints() {
           ) : (
             <div className="space-y-2">
               {mine.map((p) => (
-                <div key={p.id} className="rounded-xl bg-slate-50 px-3 py-2 text-sm">
-                  <div className="font-medium">{p.title}</div>
-                  <div className="text-xs text-slate-500">
-                    {formatDateTime(p.createdAt)} · {p.status}
-                    {p.points ? ` · +${p.points}` : ''}
+                <div
+                  key={p.id}
+                  className="rounded-xl bg-slate-50 px-3 py-2 text-sm"
+                >
+                  <div className="flex gap-3">
+                    {p.imageDataUrl ? (
+                      <img
+                        src={p.imageDataUrl}
+                        alt=""
+                        className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                      />
+                    ) : null}
+                    <div className="min-w-0">
+                      <div className="font-medium">{p.title}</div>
+                      <div className="text-xs text-slate-500">
+                        {formatDateTime(p.createdAt)} ·{' '}
+                        {pointsStatusLabel(p.status)}
+                        {p.points ? ` · +${p.points}` : ''}
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -152,7 +236,10 @@ export function ResidentPoints() {
           ) : (
             <div className="space-y-2">
               {orders.map((o) => (
-                <div key={o.id} className="rounded-xl bg-slate-50 px-3 py-2 text-sm">
+                <div
+                  key={o.id}
+                  className="rounded-xl bg-slate-50 px-3 py-2 text-sm"
+                >
                   <div className="font-medium">{o.itemName}</div>
                   <div className="text-xs text-slate-500">
                     {formatDateTime(o.createdAt)} ·{' '}

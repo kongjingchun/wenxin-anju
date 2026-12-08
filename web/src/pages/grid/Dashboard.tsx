@@ -19,7 +19,7 @@ export function GridDashboard() {
   return (
     <div>
       <PageHeader
-        title="网格工作台"
+        title="管理工作台"
         subtitle="汇总待办、三级事件分布与 AI 未诉先办关怀提示，支撑接诉即办与主动治理。"
       />
 
@@ -159,7 +159,7 @@ export function GridDashboard() {
           <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
             <div className="font-semibold text-brand-800">用户管理</div>
             <p className="mt-2 text-sm text-slate-500">
-              住户 {state.residents.length} · 网格员 {state.gridStaff.length}
+              住户 {state.residents.length} · 管理员 {state.gridStaff.length}
             </p>
             <div className="mt-3 text-xs font-medium text-brand-600">进入 →</div>
           </Card>
@@ -175,8 +175,8 @@ export function GridDashboard() {
         </Link>
         <Link to="/grid/vehicle">
           <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
-            <div className="font-semibold text-brand-800">车辆核验</div>
-            <p className="mt-2 text-sm text-slate-500">台账检索与扫码核验</p>
+            <div className="font-semibold text-brand-800">车辆台账</div>
+            <p className="mt-2 text-sm text-slate-500">备案审核与台账维护</p>
             <div className="mt-3 text-xs font-medium text-brand-600">进入 →</div>
           </Card>
         </Link>

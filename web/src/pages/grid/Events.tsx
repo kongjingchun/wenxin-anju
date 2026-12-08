@@ -19,12 +19,44 @@ import { useDemoStore } from '../../store/demoStore'
 import type { EventSource } from '../../types'
 
 const SOURCES: EventSource[] = [
-  '网格员巡查',
+  '管理员巡查',
   '居民上报',
   '微信群',
   '12345热线',
   '上级派单',
 ]
+
+function matchPerson(
+  e: {
+    title: string
+    residentId?: string
+    residentName?: string
+    room?: string
+  },
+  keyword: string,
+  residents: {
+    id: string
+    name: string
+    phone?: string
+    phoneMasked: string
+    room: string
+  }[],
+) {
+  const k = keyword.trim().toLowerCase()
+  if (!k) return true
+  const digits = k.replace(/\D/g, '')
+  const resident = residents.find((r) => r.id === e.residentId)
+  const phoneFull = (resident?.phone || resident?.phoneMasked || '').toLowerCase()
+  const phoneDigits = phoneFull.replace(/\D/g, '')
+  return (
+    (e.residentName ?? '').toLowerCase().includes(k) ||
+    (e.room ?? '').toLowerCase().includes(k) ||
+    e.title.toLowerCase().includes(k) ||
+    (resident?.name ?? '').toLowerCase().includes(k) ||
+    phoneFull.includes(k) ||
+    (!!digits && phoneDigits.includes(digits))
+  )
+}
 
 export function GridEvents() {
   const {
@@ -38,6 +70,12 @@ export function GridEvents() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const [filter, setFilter] = useState(searchParams.get('filter') || 'all')
+  const [residentFilter, setResidentFilter] = useState(
+    searchParams.get('resident') || 'all',
+  )
+  const [searchQuery, setSearchQuery] = useState(
+    searchParams.get('q') || searchParams.get('person') || '',
+  )
   const [selectedId, setSelectedId] = useState<string | null>(
     searchParams.get('id') || state.events[0]?.id || null,
   )
@@ -50,20 +88,39 @@ export function GridEvents() {
   const [newTitle, setNewTitle] = useState('')
   const [newCategory, setNewCategory] = useState('园区环境')
   const [newContent, setNewContent] = useState('')
-  const [newSource, setNewSource] = useState<EventSource>('网格员巡查')
+  const [newSource, setNewSource] = useState<EventSource>('管理员巡查')
 
   useEffect(() => {
     const id = searchParams.get('id')
     const f = searchParams.get('filter')
+    const r = searchParams.get('resident')
+    const q = searchParams.get('q') ?? searchParams.get('person')
     if (id) setSelectedId(id)
     if (f) setFilter(f)
+    if (r) setResidentFilter(r)
+    if (q !== null) setSearchQuery(q)
   }, [searchParams])
 
-  const syncParams = (next: { id?: string | null; filter?: string }) => {
+  const syncParams = (next: {
+    id?: string | null
+    filter?: string
+    resident?: string
+    q?: string
+  }) => {
     const params = new URLSearchParams(searchParams)
+    params.delete('person')
     if (next.filter !== undefined) {
       if (!next.filter || next.filter === 'all') params.delete('filter')
       else params.set('filter', next.filter)
+    }
+    if (next.resident !== undefined) {
+      if (!next.resident || next.resident === 'all') params.delete('resident')
+      else params.set('resident', next.resident)
+    }
+    if (next.q !== undefined) {
+      const trimmed = next.q.trim()
+      if (!trimmed) params.delete('q')
+      else params.set('q', trimmed)
     }
     if (next.id !== undefined) {
       if (!next.id) params.delete('id')
@@ -74,6 +131,14 @@ export function GridEvents() {
 
   const list = useMemo(() => {
     return state.events.filter((e) => {
+      if (residentFilter === 'none') {
+        if (e.residentId) return false
+      } else if (residentFilter !== 'all') {
+        if (e.residentId !== residentFilter) return false
+      }
+
+      if (!matchPerson(e, searchQuery, state.residents)) return false
+
       if (filter === 'all') return true
       if (filter === 'open') return e.status !== 'archived'
       if (filter === 'level1') return e.level === 1
@@ -85,7 +150,7 @@ export function GridEvents() {
       }
       return e.status === filter
     })
-  }, [state.events, filter])
+  }, [state.events, state.residents, filter, residentFilter, searchQuery])
 
   const selected = state.events.find((e) => e.id === selectedId) ?? list[0]
 
@@ -141,17 +206,18 @@ export function GridEvents() {
 
       <div className="grid gap-6 xl:grid-cols-[320px_1fr_300px]">
         <Card className="p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="font-semibold text-brand-800">事件列表</h3>
+          <div className="mb-3 space-y-2">
+            <h3 className="whitespace-nowrap font-semibold text-brand-800">
+              事件列表
+            </h3>
             <Select
-              className="w-auto"
               value={filter}
               onChange={(e) => {
                 setFilter(e.target.value)
                 syncParams({ filter: e.target.value })
               }}
             >
-              <option value="all">全部</option>
+              <option value="all">状态：全部</option>
               <option value="open">在办</option>
               <option value="pending_verify">待核查/回流</option>
               <option value="pending_classify">待分级</option>
@@ -163,6 +229,31 @@ export function GridEvents() {
               <option value="unclassified">未分级</option>
               <option value="archived">已归档</option>
             </Select>
+            <Select
+              value={residentFilter}
+              onChange={(e) => {
+                setResidentFilter(e.target.value)
+                syncParams({ resident: e.target.value })
+              }}
+            >
+              <option value="all">住户：全部</option>
+              <option value="none">无关联住户</option>
+              {state.residents.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name} · {r.room}
+                  {r.disabled ? '（已禁用）' : ''}
+                </option>
+              ))}
+            </Select>
+            <Input
+              value={searchQuery}
+              placeholder="搜索姓名 / 电话 / 房号 / 标题"
+              onChange={(e) => {
+                const value = e.target.value
+                setSearchQuery(value)
+                syncParams({ q: value })
+              }}
+            />
           </div>
           {list.length === 0 ? (
             <Empty text="无匹配事件" />
@@ -191,6 +282,9 @@ export function GridEvents() {
                       }`}
                     >
                       {statusLabel(e.status)} · {e.source}
+                      {e.residentName
+                        ? ` · ${e.residentName}`
+                        : ' · 无关联住户'}
                     </div>
                     {e.level ? (
                       <Badge
@@ -224,7 +318,14 @@ export function GridEvents() {
                       {selected.source}
                       {selected.residentName
                         ? ` · ${selected.residentName}/${selected.room}`
-                        : ''}
+                        : ' · 无关联住户'}
+                      {(() => {
+                        const r = state.residents.find(
+                          (x) => x.id === selected.residentId,
+                        )
+                        const phone = r?.phone || r?.phoneMasked
+                        return phone ? ` · ${phone}` : ''
+                      })()}
                     </div>
                   </div>
                   <Badge className="bg-slate-100 text-slate-700">
@@ -301,7 +402,7 @@ export function GridEvents() {
                       <div className="mb-2 text-sm font-medium">
                         3. 按级处置
                         {selected.level === 1
-                          ? '（网格员当场答复）'
+                          ? '（管理员当场答复）'
                           : selected.level === 2
                             ? '（联动物业/公司）'
                             : '（联动街道职能部门）'}

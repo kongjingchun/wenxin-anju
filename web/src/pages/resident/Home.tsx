@@ -6,7 +6,8 @@ import { useDemoStore } from '../../store/demoStore'
 
 const shortcuts = [
   { to: '/resident/appeal', title: '诉求提报', desc: '24小时一键直达社区' },
-  { to: '/resident/vehicle', title: '车辆备案', desc: '电动车登记与二维码' },
+  { to: '/resident/survey', title: '需求问卷', desc: '参与社区调研投票' },
+  { to: '/resident/vehicle', title: '车辆备案', desc: '电动车登记与审核进度' },
   { to: '/resident/safety', title: '安全签署', desc: '阅读告知并电子签名' },
   { to: '/resident/points', title: '顺手公益', desc: '随手拍与积分兑换' },
   { to: '/resident/mine', title: '个人中心', desc: '档案与服务记录' },

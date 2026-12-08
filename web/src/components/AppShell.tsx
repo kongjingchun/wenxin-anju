@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useDemoStore } from '../store/demoStore'
 import { Button } from './ui'
@@ -7,6 +8,7 @@ const residentNav = [
   { to: '/resident/vehicle', label: '车辆' },
   { to: '/resident/safety', label: '安全签署' },
   { to: '/resident/appeal', label: '诉求' },
+  { to: '/resident/survey', label: '需求问卷' },
   { to: '/resident/points', label: '公益积分' },
   { to: '/resident/mine', label: '我的' },
 ]
@@ -26,9 +28,15 @@ export function AppShell() {
     useDemoStore()
   const navigate = useNavigate()
   const isResident = state.role === 'resident'
+  const isAdmin = !isResident
   const nav = isResident ? residentNav : gridNav
   const safetyGate =
     isResident && currentResident && !currentResident.safetySigned
+
+  useEffect(() => {
+    document.body.classList.toggle('theme-admin', isAdmin)
+    return () => document.body.classList.remove('theme-admin')
+  }, [isAdmin])
 
   const goHome = () => {
     if (safetyGate) return
@@ -37,7 +45,13 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-brand-200/80 bg-[#f7faf8]/95 backdrop-blur">
+      <header
+        className={`sticky top-0 z-40 border-b backdrop-blur ${
+          isAdmin
+            ? 'border-admin-200/80 bg-[#f4f7fa]/95'
+            : 'border-brand-200/80 bg-[#f7faf8]/95'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
           <button
             type="button"
@@ -47,11 +61,19 @@ export function AppShell() {
               safetyGate ? 'cursor-default' : 'hover:opacity-90'
             }`}
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white">
+            <div
+              className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white ${
+                isAdmin ? 'bg-admin-600' : 'bg-brand-600'
+              }`}
+            >
               温新
             </div>
             <div>
-              <div className="text-sm font-semibold text-brand-800">
+              <div
+                className={`text-sm font-semibold ${
+                  isAdmin ? 'text-admin-800' : 'text-brand-800'
+                }`}
+              >
                 温新公寓 · AI+社区治理
               </div>
               <div className="text-xs text-slate-500">
@@ -59,7 +81,7 @@ export function AppShell() {
                   ? '请先完成安全签署'
                   : isResident
                     ? '住户服务端'
-                    : '网格治理端'}
+                    : '管理端'}
               </div>
             </div>
           </button>
@@ -70,8 +92,14 @@ export function AppShell() {
                 签署后方可进入平台
               </span>
             ) : (
-              <span className="hidden rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 sm:inline-flex">
-                {isResident ? '住户登录' : '网格登录'}
+              <span
+                className={`hidden rounded-full px-3 py-1 text-xs font-medium sm:inline-flex ${
+                  isAdmin
+                    ? 'bg-admin-100 text-admin-800'
+                    : 'bg-brand-100 text-brand-800'
+                }`}
+              >
+                {isResident ? '住户登录' : '管理员登录'}
               </span>
             )}
             {!safetyGate ? (
@@ -80,7 +108,9 @@ export function AppShell() {
                 onClick={() =>
                   navigate(isResident ? '/resident/mine' : '/grid')
                 }
-                className="hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white hover:text-brand-700 md:block"
+                className={`hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white md:block ${
+                  isAdmin ? 'hover:text-admin-700' : 'hover:text-brand-700'
+                }`}
               >
                 <div>
                   当前：
@@ -88,7 +118,11 @@ export function AppShell() {
                     ? `${currentResident.name} · ${currentResident.room}`
                     : `${currentGridStaff.title}·${currentGridStaff.name}`}
                 </div>
-                <div className="text-[10px] text-brand-600">
+                <div
+                  className={`text-[10px] ${
+                    isAdmin ? 'text-admin-600' : 'text-brand-600'
+                  }`}
+                >
                   {isResident ? '进入个人中心' : '返回工作台'}
                 </div>
               </button>
@@ -111,7 +145,11 @@ export function AppShell() {
             ) : null}
             <Button
               variant="secondary"
-              className="text-xs"
+              className={`text-xs ${
+                isAdmin
+                  ? 'bg-admin-100 text-admin-800 hover:bg-admin-200'
+                  : ''
+              }`}
               onClick={() => {
                 logout()
                 navigate('/login')
@@ -123,7 +161,11 @@ export function AppShell() {
         </div>
 
         {!safetyGate ? (
-          <div className="border-t border-brand-100/80">
+          <div
+            className={`border-t ${
+              isAdmin ? 'border-admin-100/80' : 'border-brand-100/80'
+            }`}
+          >
             <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 lg:px-6">
               {nav.map((item) => (
                 <NavLink
@@ -133,8 +175,12 @@ export function AppShell() {
                   className={({ isActive }) =>
                     `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${
                       isActive
-                        ? 'bg-brand-600 text-white'
-                        : 'text-slate-600 hover:bg-white hover:text-brand-700'
+                        ? isAdmin
+                          ? 'bg-admin-600 text-white'
+                          : 'bg-brand-600 text-white'
+                        : isAdmin
+                          ? 'text-slate-600 hover:bg-white hover:text-admin-700'
+                          : 'text-slate-600 hover:bg-white hover:text-brand-700'
                     }`
                   }
                 >

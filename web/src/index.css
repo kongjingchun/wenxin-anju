@@ -11,10 +11,44 @@
   --color-brand-700: #183d30;
   --color-brand-800: #132f25;
   --color-brand-900: #0f251e;
+  /* 管理端区分色：冷色蓝灰 */
+  --color-admin-50: #f2f6fa;
+  --color-admin-100: #e2ebf3;
+  --color-admin-200: #c5d5e6;
+  --color-admin-300: #97b4d0;
+  --color-admin-400: #6a92b8;
+  --color-admin-500: #44749a;
+  --color-admin-600: #1e4a6e;
+  --color-admin-700: #183a57;
+  --color-admin-800: #132e45;
+  --color-admin-900: #0f2436;
   --color-sand-50: #f7f5f1;
   --color-sand-100: #efece5;
   --color-ink: #1a2420;
   --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 管理端：把 brand 色板映射为 admin，页面里原有 brand-* 类自动变蓝灰 */
+body.theme-admin {
+  --color-brand-50: #f2f6fa;
+  --color-brand-100: #e2ebf3;
+  --color-brand-200: #c5d5e6;
+  --color-brand-300: #97b4d0;
+  --color-brand-400: #6a92b8;
+  --color-brand-500: #44749a;
+  --color-brand-600: #1e4a6e;
+  --color-brand-700: #183a57;
+  --color-brand-800: #132e45;
+  --color-brand-900: #0f2436;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(68, 116, 154, 0.2), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(30, 74, 110, 0.14), transparent 50%),
+    linear-gradient(180deg, #f2f5f8 0%, #e8eef4 40%, #e2e8ef 100%);
+}
+
+body.theme-admin::-webkit-scrollbar-thumb,
+body.theme-admin *::-webkit-scrollbar-thumb {
+  background: #9bb0c3;
 }
 
 html,

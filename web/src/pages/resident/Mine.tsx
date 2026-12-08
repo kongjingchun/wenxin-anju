@@ -139,9 +139,7 @@ export function ResidentMine() {
                         </span>
                         <Badge className={st.className}>{st.text}</Badge>
                       </div>
-                      <div className="text-xs text-slate-500">
-                        {v.status === 'approved' ? v.qrCode : st.text}
-                      </div>
+                      <div className="text-xs text-slate-500">{st.text}</div>
                     </button>
                   )
                 })}

@@ -27,6 +27,16 @@ import type {
 
 const STORAGE_KEY = 'wenxin_anju_demo_v1'
 
+function staffActor(s: DemoState) {
+  const staff =
+    s.gridStaff.find((g) => g.id === s.currentGridStaffId) ?? s.gridStaff[0]
+  return {
+    id: staff?.id,
+    name: staff?.name ?? '管理员',
+    label: staff ? `${staff.title}·${staff.name}` : '管理员',
+  }
+}
+
 function loadState(): DemoState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -99,13 +109,25 @@ interface DemoStoreValue {
     content: string
     source: EventSource
   }) => AppealEvent
-  submitPhoto: (input: { title: string; description: string }) => void
+  submitPhoto: (input: {
+    title: string
+    description: string
+    imageDataUrl?: string
+  }) => void
   submitCheckin: (title: string) => void
   reviewPoints: (id: string, approve: boolean, points?: number) => void
   redeemItem: (itemId: string) => string | null
   pickupOrder: (orderId: string) => void
-  voteSurvey: (surveyId: string, optionIndex: number) => void
-  publishSurvey: (input: { title: string; description: string; options: string[] }) => void
+  voteSurvey: (
+    surveyId: string,
+    optionIndex: number,
+    otherText?: string,
+  ) => string | null
+  publishSurvey: (input: {
+    title: string
+    description: string
+    options: string[]
+  }) => void
   handleCareAlert: (id: string) => void
 }
 
@@ -160,8 +182,8 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             ? staffId
             : state.currentGridStaffId || state.gridStaff[0]?.id
         const target = state.gridStaff.find((g) => g.id === id)
-        if (!target) return '网格员不存在'
-        if (target.disabled) return '该网格员账号已禁用，无法登录'
+        if (!target) return '管理员不存在'
+        if (target.disabled) return '该管理员账号已禁用，无法登录'
         patch((s) => ({
           ...s,
           loggedIn: true,
@@ -200,11 +222,13 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           ),
         })),
       addResident: ({ name, gender, phone, room, unit, idCard }) => {
+        const phoneDigits = phone.replace(/\D/g, '')
         const resident: Resident = {
           id: uid('r'),
           name: name.trim(),
           gender,
-          phoneMasked: maskPhone(phone),
+          phone: phoneDigits,
+          phoneMasked: maskPhone(phoneDigits),
           room: room.trim(),
           unit: unit.trim(),
           idCardMasked: maskIdCard(idCard),
@@ -285,12 +309,14 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             err = '账号或姓名已存在'
             return s
           }
+          const phoneDigits = phone.replace(/\D/g, '')
           created = {
             id: uid('g'),
             name: name.trim(),
             gender,
-            phoneMasked: maskPhone(phone),
-            title: title.trim() || '网格员',
+            phone: phoneDigits,
+            phoneMasked: maskPhone(phoneDigits),
+            title: title.trim() || '管理员',
             account: accountKey,
             disabled: false,
           }
@@ -303,13 +329,13 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         patch((s) => {
           const target = s.gridStaff.find((g) => g.id === staffId)
           if (!target) {
-            err = '网格员不存在'
+            err = '管理员不存在'
             return s
           }
           if (disabled) {
             const enabledCount = s.gridStaff.filter((g) => !g.disabled).length
             if (enabledCount <= 1 && !target.disabled) {
-              err = '至少保留一名启用状态的网格员'
+              err = '至少保留一名启用状态的管理员'
               return s
             }
           }
@@ -357,7 +383,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         let err: string | null = null
         patch((s) => {
           if (s.gridStaff.length <= 1) {
-            err = '至少保留一名网格员'
+            err = '至少保留一名管理员'
             return s
           }
           const next = s.gridStaff.filter((g) => g.id !== staffId)
@@ -391,7 +417,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           const approved = !!autoApprove
           const staff =
             s.gridStaff.find((g) => g.id === s.currentGridStaffId)?.name ??
-            '网格员'
+            '管理员'
           const vehicle: Vehicle = {
             id: uid('v'),
             residentId: residentId || s.currentResidentId,
@@ -421,7 +447,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           }
           const staff =
             s.gridStaff.find((g) => g.id === s.currentGridStaffId)?.name ??
-            '网格员'
+            '管理员'
           return {
             ...s,
             vehicles: s.vehicles.map((v) =>
@@ -475,25 +501,30 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         return event
       },
       verifyEvent: (eventId, note) =>
-        patch((s) => ({
-          ...s,
-          events: s.events.map((e) => {
-            if (e.id !== eventId) return e
-            return {
-              ...e,
-              status: 'pending_classify' as EventStatus,
-              timeline: [
-                ...e.timeline,
-                {
-                  at: new Date().toISOString(),
-                  title: '网格员首接登记、现场核查',
-                  detail: note || '现场核查完成',
-                  by: '网格员·陈芳',
-                },
-              ],
-            }
-          }),
-        })),
+        patch((s) => {
+          const actor = staffActor(s)
+          return {
+            ...s,
+            events: s.events.map((e) => {
+              if (e.id !== eventId) return e
+              return {
+                ...e,
+                status: 'pending_classify' as EventStatus,
+                assigneeId: e.assigneeId || actor.id,
+                assigneeName: e.assigneeName || actor.name,
+                timeline: [
+                  ...e.timeline,
+                  {
+                    at: new Date().toISOString(),
+                    title: '管理员首接登记、现场核查',
+                    detail: note || '现场核查完成',
+                    by: actor.label,
+                  },
+                ],
+              }
+            }),
+          }
+        }),
       classifyEvent: (eventId) => {
         let updated: AppealEvent | null = null
         patch((s) => ({
@@ -531,79 +562,87 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         return updated
       },
       handleEvent: (eventId, note) =>
-        patch((s) => ({
-          ...s,
-          events: s.events.map((e) => {
-            if (e.id !== eventId) return e
-            const levelText =
-              e.level === 1
-                ? '一级当场处置'
-                : e.level === 2
-                  ? '二级协同处置'
-                  : '三级联动处置'
-            return {
-              ...e,
-              handleNote: note,
-              status: 'pending_followup' as EventStatus,
-              timeline: [
-                ...e.timeline,
-                {
-                  at: new Date().toISOString(),
-                  title: `处置完成（${levelText}）`,
-                  detail: note,
-                  by: e.level === 3 ? '社区·联动处置' : '网格员·陈芳',
-                },
-              ],
-            }
-          }),
-        })),
-      followupEvent: (eventId, satisfied, note) =>
-        patch((s) => ({
-          ...s,
-          events: s.events.map((e) => {
-            if (e.id !== eventId) return e
-            if (!satisfied) {
+        patch((s) => {
+          const actor = staffActor(s)
+          return {
+            ...s,
+            events: s.events.map((e) => {
+              if (e.id !== eventId) return e
+              const levelText =
+                e.level === 1
+                  ? '一级当场处置'
+                  : e.level === 2
+                    ? '二级协同处置'
+                    : '三级联动处置'
               return {
                 ...e,
-                followupSatisfied: false,
-                followupNote: note,
-                status: 'reopened' as EventStatus,
-                level: undefined,
-                ai: undefined,
+                handleNote: note,
+                status: 'pending_followup' as EventStatus,
+                assigneeId: e.assigneeId || actor.id,
+                assigneeName: e.assigneeName || actor.name,
                 timeline: [
                   ...e.timeline,
                   {
                     at: new Date().toISOString(),
-                    title: '居民回访：未解决/不满意，回流首接',
+                    title: `处置完成（${levelText}）`,
                     detail: note,
-                    by: '网格员·陈芳',
+                    by: e.level === 3 ? '社区·联动处置' : actor.label,
                   },
                 ],
               }
-            }
-            return {
-              ...e,
-              followupSatisfied: true,
-              followupNote: note,
-              status: 'archived' as EventStatus,
-              archivedAt: new Date().toISOString(),
-              timeline: [
-                ...e.timeline,
-                {
-                  at: new Date().toISOString(),
-                  title: '居民回访：已解决、无异议',
-                  detail: note,
-                  by: '网格员·陈芳',
-                },
-                {
-                  at: new Date().toISOString(),
-                  title: '台账录入、资料归档',
-                  by: '系统',
-                },
-              ],
-            }
-          }),
-        })),
+            }),
+          }
+        }),
+      followupEvent: (eventId, satisfied, note) =>
+        patch((s) => {
+          const actor = staffActor(s)
+          return {
+            ...s,
+            events: s.events.map((e) => {
+              if (e.id !== eventId) return e
+              if (!satisfied) {
+                return {
+                  ...e,
+                  followupSatisfied: false,
+                  followupNote: note,
+                  status: 'reopened' as EventStatus,
+                  level: undefined,
+                  ai: undefined,
+                  timeline: [
+                    ...e.timeline,
+                    {
+                      at: new Date().toISOString(),
+                      title: '居民回访：未解决/不满意，回流首接',
+                      detail: note,
+                      by: actor.label,
+                    },
+                  ],
+                }
+              }
+              return {
+                ...e,
+                followupSatisfied: true,
+                followupNote: note,
+                status: 'archived' as EventStatus,
+                archivedAt: new Date().toISOString(),
+                timeline: [
+                  ...e.timeline,
+                  {
+                    at: new Date().toISOString(),
+                    title: '居民回访：已解决、无异议',
+                    detail: note,
+                    by: actor.label,
+                  },
+                  {
+                    at: new Date().toISOString(),
+                    title: '台账录入、资料归档',
+                    by: '系统',
+                  },
+                ],
+              }
+            }),
+          }
+        }),
       markReviewed: (eventId) =>
         patch((s) => ({
           ...s,
@@ -612,6 +651,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           ),
         })),
       createGridEvent: ({ title, category, content, source }) => {
+        const actor = staffActor(state)
         const event: AppealEvent = {
           id: uid('e'),
           title,
@@ -620,19 +660,21 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           source,
           createdAt: new Date().toISOString(),
           status: 'pending_verify',
+          assigneeId: actor.id,
+          assigneeName: actor.name,
           timeline: [
             {
               at: new Date().toISOString(),
               title: `事件来源：${source}`,
               detail: '已写入事件台账',
-              by: '网格员·陈芳',
+              by: actor.label,
             },
           ],
         }
         patch((s) => ({ ...s, events: [event, ...s.events] }))
         return event
       },
-      submitPhoto: ({ title, description }) =>
+      submitPhoto: ({ title, description, imageDataUrl }) =>
         patch((s) => {
           const item: PointsSubmission = {
             id: uid('p'),
@@ -642,6 +684,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             type: 'photo',
             title,
             description,
+            imageDataUrl,
             createdAt: new Date().toISOString(),
             status: 'pending',
           }
@@ -744,31 +787,62 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             o.id === orderId ? { ...o, status: 'picked' } : o,
           ),
         })),
-      voteSurvey: (surveyId, optionIndex) =>
+      voteSurvey: (surveyId, optionIndex, otherText) => {
+        const residentId = state.currentResidentId
+        const survey = state.surveys.find((s) => s.id === surveyId)
+        if (!survey || !survey.active) return '问卷不存在或已结束'
+        if (survey.votesByResidentId?.[residentId] !== undefined) {
+          return '您已参与过该问卷，每位住户限投一票'
+        }
+        if (optionIndex < 0 || optionIndex >= survey.options.length) {
+          return '选项无效'
+        }
+        const option = survey.options[optionIndex]
+        if (option.isOther || option.label === '其他') {
+          if (!otherText?.trim()) return '请填写「其他」意见后再提交'
+        }
         patch((s) => ({
           ...s,
-          surveys: s.surveys.map((survey) => {
-            if (survey.id !== surveyId) return survey
+          surveys: s.surveys.map((item) => {
+            if (item.id !== surveyId) return item
+            const nextOther = { ...(item.otherTextByResidentId ?? {}) }
+            if (option.isOther || option.label === '其他') {
+              nextOther[residentId] = otherText!.trim()
+            }
             return {
-              ...survey,
-              options: survey.options.map((opt, idx) =>
+              ...item,
+              votesByResidentId: {
+                ...(item.votesByResidentId ?? {}),
+                [residentId]: optionIndex,
+              },
+              otherTextByResidentId: nextOther,
+              options: item.options.map((opt, idx) =>
                 idx === optionIndex ? { ...opt, votes: opt.votes + 1 } : opt,
               ),
             }
           }),
-        })),
+        }))
+        return null
+      },
       publishSurvey: ({ title, description, options }) =>
         patch((s) => {
+          const cleaned = options
+            .map((o) => o.trim())
+            .filter(Boolean)
+            .filter((o) => o !== '其他')
+          const surveyOptions = [
+            ...cleaned.map((label) => ({ label, votes: 0 })),
+            { label: '其他', votes: 0, isOther: true },
+          ]
           const survey: Survey = {
             id: uid('s'),
             title,
             description,
             publishedAt: new Date().toISOString(),
             active: true,
-            options: options.filter(Boolean).map((label) => ({
-              label,
-              votes: 0,
-            })),
+            votesByResidentId: {},
+            otherTextByResidentId: {},
+            options: surveyOptions,
           }
           return { ...s, surveys: [survey, ...s.surveys] }
         }),

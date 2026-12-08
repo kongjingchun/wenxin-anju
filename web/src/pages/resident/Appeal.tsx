@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Timeline } from '../../components/Timeline'
 import {
   Badge,
@@ -19,7 +19,7 @@ import { useDemoStore } from '../../store/demoStore'
 const CATEGORIES = ['居住设施', '充电问题', '园区环境', '生活服务', '安全隐患', '邻里矛盾']
 
 export function ResidentAppeal() {
-  const { state, currentResident, submitAppeal, voteSurvey } = useDemoStore()
+  const { state, currentResident, submitAppeal } = useDemoStore()
   const [searchParams, setSearchParams] = useSearchParams()
   const myEvents = state.events.filter((e) => e.residentId === currentResident.id)
   const [title, setTitle] = useState('')
@@ -148,34 +148,15 @@ export function ResidentAppeal() {
             </Card>
           ) : null}
 
-          <Card className="p-5">
-            <h3 className="mb-2 font-semibold text-brand-800">线上需求调研</h3>
-            <p className="mb-4 text-sm text-slate-500">社区问卷，支撑未诉先办。</p>
-            {state.surveys
-              .filter((s) => s.active)
-              .map((survey) => {
-                const total = survey.options.reduce((a, b) => a + b.votes, 0) || 1
-                return (
-                  <div key={survey.id} className="rounded-xl bg-brand-50/60 p-4">
-                    <div className="font-medium text-brand-800">{survey.title}</div>
-                    <p className="mt-1 text-sm text-slate-500">{survey.description}</p>
-                    <div className="mt-3 space-y-2">
-                      {survey.options.map((opt, idx) => (
-                        <button
-                          key={opt.label}
-                          className="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm hover:bg-brand-100"
-                          onClick={() => voteSurvey(survey.id, idx)}
-                        >
-                          <span>{opt.label}</span>
-                          <span className="text-slate-500">
-                            {opt.votes}（{Math.round((opt.votes / total) * 100)}%）
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
+          <Card className="border-brand-100 bg-brand-50/50 p-4 text-sm text-brand-900">
+            社区需求问卷请前往
+            <Link
+              to="/resident/survey"
+              className="mx-1 font-medium text-brand-700 underline"
+            >
+              需求问卷
+            </Link>
+            填写；每位住户每份问卷限投一票。
           </Card>
         </div>
       </div>

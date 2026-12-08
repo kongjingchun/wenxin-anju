@@ -12,7 +12,7 @@ export function Card({
   return (
     <div
       id={id}
-      className={`rounded-2xl border border-brand-200/70 bg-white/90 shadow-[0_10px_30px_rgba(31,78,61,0.06)] backdrop-blur ${className}`}
+      className={`rounded-2xl border border-brand-200/70 bg-white/90 shadow-[0_10px_30px_rgba(15,36,54,0.06)] backdrop-blur ${className}`}
     >
       {children}
     </div>
@@ -151,7 +151,7 @@ export function Stat({
       <button
         type="button"
         onClick={onClick}
-        className={`w-full rounded-2xl border border-brand-200/70 bg-white/90 p-4 text-left shadow-[0_10px_30px_rgba(31,78,61,0.06)] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md ${className}`}
+        className={`w-full rounded-2xl border border-brand-200/70 bg-white/90 p-4 text-left shadow-[0_10px_30px_rgba(15,36,54,0.06)] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md ${className}`}
       >
         {inner}
       </button>
