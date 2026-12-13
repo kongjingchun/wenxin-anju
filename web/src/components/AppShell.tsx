@@ -49,8 +49,8 @@ export function AppShell() {
       <header
         className={`sticky top-0 z-40 border-b backdrop-blur ${
           isAdmin
-            ? 'border-admin-200/80 bg-[#f4f7fa]/95'
-            : 'border-brand-200/80 bg-[#f7faf8]/95'
+            ? 'border-admin-200/80 bg-[#f5f7fa]/95'
+            : 'border-brand-200/80 bg-[#faf7f5]/95'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
@@ -58,13 +58,15 @@ export function AppShell() {
             type="button"
             onClick={goHome}
             disabled={safetyGate}
-            className={`flex items-center gap-3 rounded-xl text-left transition ${
+            className={`flex items-center gap-3 rounded-xl text-left transition duration-200 ${
               safetyGate ? 'cursor-default' : 'hover:opacity-90'
             }`}
           >
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white ${
-                isAdmin ? 'bg-admin-600' : 'bg-brand-600'
+              className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm transition duration-300 ${
+                isAdmin
+                  ? 'bg-admin-600 shadow-admin-600/25'
+                  : 'bg-brand-600 shadow-brand-600/25'
               }`}
             >
               温新
@@ -77,7 +79,7 @@ export function AppShell() {
               >
                 温新公寓 · AI+社区治理
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-muted">
                 {safetyGate
                   ? '请先完成安全签署'
                   : isResident
@@ -89,7 +91,7 @@ export function AppShell() {
 
           <div className="flex items-center gap-2">
             {safetyGate ? (
-              <span className="hidden rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900 sm:inline-flex">
+              <span className="hidden rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 sm:inline-flex">
                 签署后方可进入平台
               </span>
             ) : (
@@ -109,7 +111,7 @@ export function AppShell() {
                 onClick={() =>
                   navigate(isResident ? '/resident/mine' : '/grid')
                 }
-                className={`hidden rounded-xl px-2 py-1 text-right text-xs text-slate-500 transition hover:bg-white md:block ${
+                className={`hidden rounded-xl px-2 py-1 text-right text-xs text-muted transition duration-200 hover:bg-white md:block ${
                   isAdmin ? 'hover:text-admin-700' : 'hover:text-brand-700'
                 }`}
               >
@@ -128,7 +130,7 @@ export function AppShell() {
                 </div>
               </button>
             ) : (
-              <span className="hidden text-xs text-slate-500 md:inline">
+              <span className="hidden text-xs text-muted md:inline">
                 {currentResident.name} · {currentResident.room}
               </span>
             )}
@@ -171,14 +173,14 @@ export function AppShell() {
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition ${
+                    `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm transition duration-200 ease-out ${
                       isActive
                         ? isAdmin
-                          ? 'bg-admin-600 text-white'
-                          : 'bg-brand-600 text-white'
+                          ? 'bg-admin-600 text-white shadow-sm shadow-admin-600/25'
+                          : 'bg-brand-600 text-white shadow-sm shadow-brand-600/25'
                         : isAdmin
-                          ? 'text-slate-600 hover:bg-white hover:text-admin-700'
-                          : 'text-slate-600 hover:bg-white hover:text-brand-700'
+                          ? 'text-muted hover:bg-white hover:text-admin-700'
+                          : 'text-muted hover:bg-white hover:text-brand-700'
                     }`
                   }
                 >
@@ -190,7 +192,7 @@ export function AppShell() {
         ) : null}
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
+      <main className="ui-page mx-auto max-w-7xl px-4 py-6 lg:px-6">
         <Outlet />
       </main>
 

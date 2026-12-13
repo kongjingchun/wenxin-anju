@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+﻿import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Badge,
@@ -410,20 +410,20 @@ export function GridUsers() {
                       <td className="px-2 py-3">{r.idCardMasked}</td>
                       <td className="px-2 py-3">
                         {r.disabled ? (
-                          <Badge className="bg-rose-100 text-rose-800">已禁用</Badge>
+                          <Badge className="bg-danger-100 text-danger-700">已禁用</Badge>
                         ) : (
-                          <Badge className="bg-emerald-100 text-emerald-800">
+                          <Badge className="bg-success-100 text-success-700">
                             启用中
                           </Badge>
                         )}
                       </td>
                       <td className="px-2 py-3">
                         {r.safetySigned ? (
-                          <Badge className="bg-emerald-100 text-emerald-800">
+                          <Badge className="bg-success-100 text-success-700">
                             已签署
                           </Badge>
                         ) : (
-                          <Badge className="bg-amber-100 text-amber-900">
+                          <Badge className="bg-warning-100 text-warning-700">
                             未签署
                           </Badge>
                         )}
@@ -501,9 +501,9 @@ export function GridUsers() {
                     </td>
                     <td className="px-2 py-3">
                       {g.disabled ? (
-                        <Badge className="bg-rose-100 text-rose-800">已禁用</Badge>
+                        <Badge className="bg-danger-100 text-danger-700">已禁用</Badge>
                       ) : (
-                        <Badge className="bg-emerald-100 text-emerald-800">
+                        <Badge className="bg-success-100 text-success-700">
                           启用中
                         </Badge>
                       )}
@@ -543,11 +543,11 @@ export function GridUsers() {
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="ui-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl"
+            className="ui-dialog w-full max-w-lg rounded-2xl bg-white p-5 shadow-[0_24px_60px_rgba(15,36,54,0.22)]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -644,7 +644,7 @@ export function GridUsers() {
                   />
                 </Field>
                 {formError ? (
-                  <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 sm:col-span-2">
+                  <div className="rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger-700 sm:col-span-2">
                     {formError}
                   </div>
                 ) : null}
@@ -716,7 +716,7 @@ export function GridUsers() {
                   />
                 </Field>
                 {formError ? (
-                  <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 sm:col-span-2">
+                  <div className="rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger-700 sm:col-span-2">
                     {formError}
                   </div>
                 ) : null}

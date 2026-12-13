@@ -105,7 +105,7 @@ export function ResidentHome() {
                     navigate('/resident/safety')
                   }
                 }}
-                className="rounded-xl bg-black/10 p-3 transition hover:bg-black/20"
+                className="rounded-xl bg-black/10 p-3 transition duration-200 hover:bg-black/25 hover:shadow-sm"
               >
                 <div className="text-brand-100">安全签署</div>
                 <div className="mt-1 font-medium">
@@ -125,7 +125,7 @@ export function ResidentHome() {
                     navigate('/resident/points')
                   }
                 }}
-                className="rounded-xl bg-black/10 p-3 transition hover:bg-black/20"
+                className="rounded-xl bg-black/10 p-3 transition duration-200 hover:bg-black/25 hover:shadow-sm"
               >
                 <div className="text-brand-100">公益积分</div>
                 <div className="mt-1 font-medium">{currentResident.points}</div>

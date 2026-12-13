@@ -25,8 +25,9 @@ export function LoginPage() {
   }, [tab, state.gridStaff])
 
   useEffect(() => {
-    document.body.classList.toggle('theme-admin', false)
-  }, [])
+    document.body.classList.toggle('theme-admin', isAdmin)
+    return () => document.body.classList.remove('theme-admin')
+  }, [isAdmin])
 
   if (state.loggedIn) {
     const resident =
@@ -120,19 +121,23 @@ export function LoginPage() {
 
   return (
     <div
-      className={`relative min-h-screen overflow-hidden transition-colors ${
-        isAdmin ? 'bg-[#e8eef4]' : ''
+      className={`relative min-h-screen overflow-hidden transition-colors duration-500 ${
+        isAdmin ? 'bg-[#f5f7fa]' : 'bg-[#faf7f5]'
       }`}
     >
       <div
-        className={`pointer-events-none absolute inset-0 ${
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
           isAdmin
-            ? 'bg-[radial-gradient(ellipse_at_top_left,rgba(68,116,154,0.32),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(30,74,110,0.22),transparent_45%)]'
-            : 'bg-[radial-gradient(ellipse_at_top_left,rgba(107,164,136,0.28),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(31,78,61,0.2),transparent_45%)]'
+            ? 'bg-[radial-gradient(ellipse_at_top_left,rgba(74,127,196,0.2),transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(91,143,208,0.12),transparent_48%)]'
+            : 'bg-[radial-gradient(ellipse_at_top_left,rgba(232,146,106,0.2),transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(217,123,82,0.12),transparent_48%)]'
         }`}
       />
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-8 px-4 py-10 lg:flex-row lg:items-center lg:px-6">
-        <div className={`flex-1 ${isAdmin ? 'text-admin-900' : 'text-brand-900'}`}>
+      {/* soft community atmosphere */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/50 to-transparent" />
+
+      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-10 px-4 py-10 lg:flex-row lg:items-center lg:gap-12 lg:px-6">
+        {/* Cover / brand panel */}
+        <div className="ui-page flex flex-1 flex-col justify-center">
           <Badge
             className={
               isAdmin
@@ -140,49 +145,76 @@ export function LoginPage() {
                 : 'bg-brand-100 text-brand-800'
             }
           >
-            {isAdmin ? '管理端入口' : '住户端入口'}
+            {isAdmin ? '管理端 · 社区治理' : '住户端 · 安心入住'}
           </Badge>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+
+          <h1
+            className={`mt-5 text-[2.75rem] font-semibold leading-[1.1] tracking-tight md:text-6xl ${
+              isAdmin ? 'text-admin-800' : 'text-brand-800'
+            }`}
+          >
             温新公寓
           </h1>
-          <p className="mt-3 max-w-lg text-base leading-relaxed text-slate-600">
-            {isAdmin
-              ? '管理员工作台：事件处置、用户与车辆管理、积分审核与需求调研汇总。'
-              : '住户服务台：安全签署、车辆备案、诉求提报、需求问卷与公益积分。'}
+
+          <p
+            className={`mt-5 max-w-xl text-xl font-medium leading-snug tracking-wide md:text-2xl ${
+              isAdmin ? 'text-admin-700' : 'text-brand-700'
+            }`}
+          >
+            做好「三新人群」的最后一公里
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-slate-600">
-            {isAdmin ? (
-              <>
-                <li>· 管理员登录：AI 研判、事件台账、用户与车辆管理</li>
-                <li>· 蓝色界面为管理端，与住户绿色端区分</li>
-                <li>· 两端权限分离，请使用管理员账号登录</li>
-              </>
-            ) : (
-              <>
-                <li>· 住户登录：车辆、安全签署、诉求、公益积分等服务</li>
-                <li>· 绿色界面为住户端，与管理端区分</li>
-                <li>· 两端权限分离，请使用住户账号登录</li>
-              </>
-            )}
-          </ul>
+
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted md:text-[15px]">
+            {isAdmin
+              ? '面向外卖小哥、快递员等新就业群体，以 AI 助力接诉即办、安全共治与积分激励。'
+              : '外卖骑手与快递员安心入住的智慧社区：安全签署、车辆备案、诉求提报与公益积分。'}
+          </p>
+
+          <div
+            key={isAdmin ? 'admin' : 'resident'}
+            className="cover-float relative mt-8 max-w-xl overflow-hidden rounded-[1.75rem]"
+          >
+            <div
+              className={`absolute inset-0 opacity-80 ${
+                isAdmin
+                  ? 'bg-gradient-to-br from-admin-100/70 via-transparent to-admin-50/40'
+                  : 'bg-gradient-to-br from-brand-100/70 via-transparent to-brand-50/40'
+              }`}
+            />
+            <img
+              src={
+                isAdmin
+                  ? '/illustrations/cover-admin-community.jpg'
+                  : '/illustrations/cover-sanxin-community.jpg'
+              }
+              alt={
+                isAdmin
+                  ? '社区工作者在温新公寓开展服务'
+                  : '外卖骑手与快递员在温新公寓社区'
+              }
+              className="relative z-[1] w-full object-cover object-center"
+              draggable={false}
+            />
+          </div>
         </div>
 
+        {/* Login panel */}
         <Card
-          className={`flex h-[560px] w-full max-w-md flex-col p-6 shadow-xl ${
+          className={`ui-dialog flex h-[560px] w-full max-w-md shrink-0 flex-col p-6 shadow-xl ${
             isAdmin ? 'border-admin-200' : 'border-brand-200'
           }`}
         >
           <div
-            className={`mb-5 flex shrink-0 rounded-xl p-1 ${
+            className={`mb-5 flex shrink-0 rounded-xl p-1 transition-colors duration-300 ${
               isAdmin ? 'bg-admin-50' : 'bg-brand-50'
             }`}
           >
             <button
               type="button"
-              className={`flex-1 rounded-lg py-2 text-sm font-medium ${
+              className={`flex-1 rounded-lg py-2 text-sm font-medium transition duration-200 ${
                 tab === 'resident'
-                  ? 'bg-brand-600 text-white'
-                  : 'text-slate-600 hover:bg-white'
+                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/25'
+                  : 'text-muted hover:bg-white'
               }`}
               onClick={() => setTab('resident')}
             >
@@ -190,10 +222,10 @@ export function LoginPage() {
             </button>
             <button
               type="button"
-              className={`flex-1 rounded-lg py-2 text-sm font-medium ${
+              className={`flex-1 rounded-lg py-2 text-sm font-medium transition duration-200 ${
                 tab === 'grid'
-                  ? 'bg-admin-600 text-white'
-                  : 'text-slate-600 hover:bg-white'
+                  ? 'bg-admin-600 text-white shadow-sm shadow-admin-600/25'
+                  : 'text-muted hover:bg-white'
               }`}
               onClick={() => setTab('grid')}
             >
@@ -225,24 +257,24 @@ export function LoginPage() {
               type="submit"
               className={`w-full ${
                 isAdmin
-                  ? 'bg-admin-600 hover:bg-admin-700 disabled:bg-admin-300'
+                  ? 'bg-admin-600 shadow-admin-600/20 hover:bg-admin-700 disabled:bg-admin-300'
                   : ''
               }`}
             >
               登录进入系统
             </Button>
             {error ? (
-              <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+              <div className="ui-rise rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger-700">
                 {error}
               </div>
             ) : null}
           </form>
 
           <div className="mt-6 flex min-h-0 flex-1 flex-col">
-            <div className="mb-2 shrink-0 text-xs font-medium tracking-wide text-slate-500">
+            <div className="mb-2 shrink-0 text-xs font-medium tracking-wide text-muted">
               选择账号快速登录
             </div>
-            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+            <div className="ui-stagger min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
               {tab === 'resident'
                 ? state.residents.map((r) => (
                     <button
@@ -250,22 +282,22 @@ export function LoginPage() {
                       type="button"
                       disabled={!!r.disabled}
                       onClick={() => enterResident(r.id)}
-                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left transition ${
+                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left transition duration-200 ease-out ${
                         r.disabled
-                          ? 'cursor-not-allowed border-slate-100 bg-slate-50 opacity-60'
-                          : 'border-brand-100 bg-brand-50/60 hover:border-brand-300 hover:bg-brand-100'
+                          ? 'cursor-not-allowed border-line bg-sand-100 opacity-60'
+                          : 'border-brand-100 bg-brand-50/60 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-100 hover:shadow-sm active:translate-y-0'
                       }`}
                     >
                       <div>
                         <div className="text-sm font-semibold text-brand-800">
                           {r.name} · {r.room}
                           {r.disabled ? (
-                            <span className="ml-2 text-xs font-normal text-rose-600">
+                            <span className="ml-2 text-xs font-normal text-danger-600">
                               已禁用
                             </span>
                           ) : null}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-muted">
                           {r.unit} · {r.phoneMasked}
                         </div>
                       </div>
@@ -280,22 +312,22 @@ export function LoginPage() {
                       type="button"
                       disabled={!!g.disabled}
                       onClick={() => enterGrid(g.id)}
-                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left transition ${
+                      className={`flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left transition duration-200 ease-out ${
                         g.disabled
-                          ? 'cursor-not-allowed border-slate-100 bg-slate-50 opacity-60'
-                          : 'border-admin-100 bg-admin-50/70 hover:border-admin-300 hover:bg-admin-100'
+                          ? 'cursor-not-allowed border-line bg-sand-100 opacity-60'
+                          : 'border-admin-100 bg-admin-50/70 hover:-translate-y-0.5 hover:border-admin-300 hover:bg-admin-100 hover:shadow-sm active:translate-y-0'
                       }`}
                     >
                       <div>
                         <div className="text-sm font-semibold text-admin-800">
                           {g.name} · {g.title}
                           {g.disabled ? (
-                            <span className="ml-2 text-xs font-normal text-rose-600">
+                            <span className="ml-2 text-xs font-normal text-danger-600">
                               已禁用
                             </span>
                           ) : null}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-muted">
                           账号 {g.account} · {g.phone || g.phoneMasked}
                         </div>
                       </div>

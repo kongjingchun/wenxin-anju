@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Badge, Button, Card, Empty, PageHeader } from '../../components/ui'
 import { formatDateTime, pointsStatusLabel } from '../../lib/format'
@@ -40,7 +40,7 @@ export function GridPoints() {
         <Card className="p-5">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-semibold text-brand-800">待审核随手拍</h3>
-            <Badge className="bg-amber-100 text-amber-900">{pending.length}</Badge>
+            <Badge className="bg-warning-100 text-warning-700">{pending.length}</Badge>
           </div>
           {pending.length === 0 ? (
             <Empty text="暂无待审" />
@@ -167,18 +167,18 @@ export function GridPoints() {
 
       {preview ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="ui-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
           onClick={() => setPreview(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-4xl"
+            className="ui-dialog relative max-h-[90vh] w-full max-w-4xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-3 text-white">
               <div className="truncate text-sm font-medium">{preview.title}</div>
               <button
                 type="button"
-                className="rounded-lg bg-white/15 px-3 py-1.5 text-sm hover:bg-white/25"
+                className="rounded-lg bg-white/15 px-3 py-1.5 text-sm transition duration-200 hover:bg-white/25"
                 onClick={() => setPreview(null)}
               >
                 关闭
@@ -187,7 +187,7 @@ export function GridPoints() {
             <img
               src={preview.src}
               alt={preview.title}
-              className="max-h-[80vh] w-full rounded-2xl object-contain bg-black/30"
+              className="max-h-[80vh] w-full rounded-2xl object-contain bg-black/30 shadow-2xl"
             />
           </div>
         </div>

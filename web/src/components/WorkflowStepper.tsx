@@ -25,16 +25,16 @@ export function WorkflowStepper({ event }: { event: AppealEvent }) {
       <div className="mb-3 text-xs font-medium tracking-wide text-brand-700">
         接诉即办闭环（对齐社区事件流程图）
       </div>
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-6">
+      <div className="ui-stagger grid grid-cols-2 gap-2 md:grid-cols-6">
         {STEPS.map((label, idx) => {
           const done = idx < active || event.status === 'archived'
           const current = idx === active && event.status !== 'archived'
           return (
             <div
               key={label}
-              className={`rounded-lg px-2 py-2 text-center text-xs ${
+              className={`rounded-lg px-2 py-2 text-center text-xs transition duration-300 ease-out ${
                 current
-                  ? 'bg-brand-600 text-white'
+                  ? 'scale-[1.02] bg-brand-600 text-white shadow-sm shadow-brand-600/30'
                   : done
                     ? 'bg-brand-200/80 text-brand-800'
                     : 'bg-white text-slate-400 ring-1 ring-brand-100'

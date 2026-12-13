@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react'
+﻿import { FormEvent, useState } from 'react'
 import {
   Badge,
   Button,
@@ -74,12 +74,12 @@ export function ResidentVehicle() {
                       提交时间 {formatDateTime(v.registeredAt)}
                     </div>
                     {v.status === 'pending' ? (
-                      <p className="mt-2 text-sm text-amber-800">
+                      <p className="mt-2 text-sm text-warning-700">
                         备案申请审核中，请耐心等待管理员处理。
                       </p>
                     ) : null}
                     {v.status === 'rejected' ? (
-                      <p className="mt-2 text-sm text-rose-700">
+                      <p className="mt-2 text-sm text-danger-700">
                         未通过
                         {v.reviewNote ? `：${v.reviewNote}` : ''}
                         {v.reviewedBy ? `（审核人：${v.reviewedBy}）` : ''}

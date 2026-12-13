@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+﻿import { Link, useNavigate } from 'react-router-dom'
 import { Badge, Card, PageHeader, Stat } from '../../components/ui'
 import { eventLevelStats, useDemoStore } from '../../store/demoStore'
 
@@ -64,10 +64,10 @@ export function GridDashboard() {
           </div>
           <div className="mt-2 space-y-3">
             {[
-              { label: '一级·简易民生', value: stats[1], color: 'bg-emerald-500', filter: 'level1' },
-              { label: '二级·协同事项', value: stats[2], color: 'bg-amber-500', filter: 'level2' },
-              { label: '三级·重大紧急', value: stats[3], color: 'bg-rose-500', filter: 'level3' },
-              { label: '尚未分级', value: stats.unset, color: 'bg-slate-400', filter: 'unclassified' },
+              { label: '一级·简易民生', value: stats[1], color: 'bg-success-500', filter: 'level1' },
+              { label: '二级·协同事项', value: stats[2], color: 'bg-warning-500', filter: 'level2' },
+              { label: '三级·重大紧急', value: stats[3], color: 'bg-danger-500', filter: 'level3' },
+              { label: '尚未分级', value: stats.unset, color: 'bg-brand-300', filter: 'unclassified' },
             ].map((row) => (
               <button
                 key={row.label}
@@ -95,7 +95,7 @@ export function GridDashboard() {
         <Card className="p-5 lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-semibold text-brand-800">AI 未诉先办 · 关怀预警</h3>
-            <Badge className="bg-amber-100 text-amber-900">{care.length} 条待处理</Badge>
+            <Badge className="bg-warning-100 text-warning-700">{care.length} 条待处理</Badge>
           </div>
           {care.length === 0 ? (
             <div className="text-sm text-slate-500">
@@ -113,14 +113,14 @@ export function GridDashboard() {
               {care.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-xl border border-amber-100 bg-amber-50/70 p-4"
+                  className="rounded-xl border border-warning-100 bg-warning-50/70 p-4"
                 >
                   <div>
-                    <div className="font-medium text-amber-950">
+                    <div className="font-medium text-warning-700">
                       {c.residentName} · {c.room}
                     </div>
-                    <p className="mt-1 text-sm text-amber-900/90">{c.reason}</p>
-                    <p className="mt-1 text-sm text-amber-800">{c.suggestion}</p>
+                    <p className="mt-1 text-sm text-warning-700/90">{c.reason}</p>
+                    <p className="mt-1 text-sm text-warning-700">{c.suggestion}</p>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-3">
                     <button

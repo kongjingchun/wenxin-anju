@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react'
+﻿import { FormEvent, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Timeline } from '../../components/Timeline'
 import {
@@ -53,6 +53,10 @@ export function ResidentAppeal() {
   }
 
   const active = myEvents.find((e) => e.id === activeId) ?? myEvents[0]
+  const hasPendingSurvey = state.surveys.some(
+    (s) =>
+      s.active && s.votesByResidentId?.[currentResident.id] === undefined,
+  )
 
   return (
     <div>
@@ -62,7 +66,7 @@ export function ResidentAppeal() {
       />
 
       {receipt ? (
-        <Card className="mb-6 border-emerald-200 bg-emerald-50/80 p-4 text-sm text-emerald-900">
+        <Card className="mb-6 border-success-200 bg-success-50/80 p-4 text-sm text-success-700">
           已接收您的诉求（单号 {receipt}）。社区管理员将尽快接单处置，可在下方查看进度时间轴。
         </Card>
       ) : null}
@@ -148,16 +152,18 @@ export function ResidentAppeal() {
             </Card>
           ) : null}
 
-          <Card className="border-brand-100 bg-brand-50/50 p-4 text-sm text-brand-900">
-            社区需求问卷请前往
-            <Link
-              to="/resident/survey"
-              className="mx-1 font-medium text-brand-700 underline"
-            >
-              需求问卷
-            </Link>
-            填写；每位住户每份问卷限投一票。
-          </Card>
+          {hasPendingSurvey ? (
+            <Card className="border-brand-100 bg-brand-50/50 p-4 text-sm text-brand-900">
+              社区需求问卷请前往
+              <Link
+                to="/resident/survey"
+                className="mx-1 font-medium text-brand-700 underline"
+              >
+                需求问卷
+              </Link>
+              填写；每位住户每份问卷限投一票。
+            </Card>
+          ) : null}
         </div>
       </div>
     </div>

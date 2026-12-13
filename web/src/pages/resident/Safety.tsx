@@ -1,4 +1,4 @@
-import {
+﻿import {
   useEffect,
   useRef,
   useState,
@@ -67,7 +67,7 @@ export function ResidentSafety() {
     if (!ctx) return
     ctx.fillStyle = '#fff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.strokeStyle = '#1F4E3D'
+    ctx.strokeStyle = '#D97B52'
     ctx.lineWidth = 2.5
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -165,9 +165,9 @@ export function ResidentSafety() {
         }
         extra={
           signed ? (
-            <Badge className="bg-emerald-100 text-emerald-800">已签署</Badge>
+            <Badge className="bg-success-100 text-success-700">已签署</Badge>
           ) : (
-            <Badge className="bg-amber-100 text-amber-900">
+            <Badge className="bg-warning-100 text-warning-700">
               倒计时 {seconds > 0 ? `${seconds}s` : '已完成'}
             </Badge>
           )
@@ -175,7 +175,7 @@ export function ResidentSafety() {
       />
 
       {mustSign ? (
-        <Card className="mb-4 border-amber-200 bg-amber-50/90 p-4 text-sm text-amber-950">
+        <Card className="mb-4 border-warning-200 bg-warning-50/90 p-4 text-sm text-warning-700">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p>
               您尚未完成入住安全告知与承诺签署，签署前无法使用平台其他功能。如需稍后办理，可退出登录。
@@ -195,7 +195,7 @@ export function ResidentSafety() {
       ) : null}
 
       {signed ? (
-        <Card className="mb-4 border-emerald-200 bg-emerald-50/80 p-4 text-sm text-emerald-900">
+        <Card className="mb-4 border-success-200 bg-success-50/80 p-4 text-sm text-success-700">
           签署完成。签署时间：
           {currentResident.safetySignedAt
             ? formatDateTime(currentResident.safetySignedAt)
@@ -209,7 +209,7 @@ export function ResidentSafety() {
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="font-semibold text-brand-800">安全告知全文</h3>
             {signed ? (
-              <Badge className="bg-emerald-100 text-emerald-800">内容已确认</Badge>
+              <Badge className="bg-success-100 text-success-700">内容已确认</Badge>
             ) : null}
           </div>
 
@@ -280,7 +280,7 @@ export function ResidentSafety() {
                 onPointerLeave={endDraw}
               />
               {tip ? (
-                <div className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                <div className="mt-3 rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger-700">
                   {tip}
                 </div>
               ) : null}

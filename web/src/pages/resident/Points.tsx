@@ -1,4 +1,4 @@
-import { FormEvent, useRef, useState } from 'react'
+﻿import { FormEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Badge,
@@ -92,7 +92,7 @@ export function ResidentPoints() {
       />
 
       {msg ? (
-        <Card className="mb-4 border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+        <Card className="mb-4 border-success-200 bg-success-50 p-3 text-sm text-success-700">
           {msg}
         </Card>
       ) : null}

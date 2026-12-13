@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+﻿import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Badge,
@@ -141,7 +141,7 @@ export function GridVehicle() {
       ) : null}
 
       {pendingCount > 0 ? (
-        <Card className="mb-4 border-amber-200 bg-amber-50/80 p-3 text-sm text-amber-950">
+        <Card className="mb-4 border-warning-200 bg-warning-50/80 p-3 text-sm text-warning-700">
           有 {pendingCount} 条备案申请待审核。
           <button
             type="button"
@@ -262,11 +262,11 @@ export function GridVehicle() {
 
       {openAdd ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="ui-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
           onClick={() => setOpenAdd(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+            className="ui-dialog w-full max-w-md rounded-2xl bg-white p-5 shadow-[0_24px_60px_rgba(15,36,54,0.22)]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -317,7 +317,7 @@ export function GridVehicle() {
                 />
               </Field>
               {formError ? (
-                <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                <div className="rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger-700">
                   {formError}
                 </div>
               ) : null}
@@ -338,11 +338,11 @@ export function GridVehicle() {
 
       {rejectId ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="ui-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
           onClick={() => setRejectId(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+            className="ui-dialog w-full max-w-md rounded-2xl bg-white p-5 shadow-[0_24px_60px_rgba(15,36,54,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-lg font-semibold text-brand-800">驳回备案申请</h3>

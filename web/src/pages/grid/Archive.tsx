@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Badge,
@@ -95,11 +95,11 @@ export function GridArchive() {
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Badge className={lv.className}>{lv.text}</Badge>
                       {e.reviewed ? (
-                        <Badge className="bg-emerald-100 text-emerald-800">
+                        <Badge className="bg-success-100 text-success-700">
                           已回头看
                         </Badge>
                       ) : (
-                        <Badge className="bg-amber-100 text-amber-900">
+                        <Badge className="bg-warning-100 text-warning-700">
                           待复查
                         </Badge>
                       )}

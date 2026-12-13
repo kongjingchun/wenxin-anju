@@ -33,12 +33,12 @@ export function maskIdCard(idCard: string) {
 
 export function vehicleStatusMeta(status: 'pending' | 'approved' | 'rejected') {
   if (status === 'approved') {
-    return { text: '已通过', className: 'bg-emerald-100 text-emerald-800' }
+    return { text: '已通过', className: 'bg-success-100 text-success-700' }
   }
   if (status === 'rejected') {
-    return { text: '已驳回', className: 'bg-rose-100 text-rose-800' }
+    return { text: '已驳回', className: 'bg-danger-100 text-danger-700' }
   }
-  return { text: '待审核', className: 'bg-amber-100 text-amber-900' }
+  return { text: '待审核', className: 'bg-warning-100 text-warning-700' }
 }
 
 /** 公益积分提交状态中文 */

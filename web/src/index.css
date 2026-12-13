@@ -1,54 +1,105 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f3f8f5;
-  --color-brand-100: #e4f0e9;
-  --color-brand-200: #c5ddd0;
-  --color-brand-300: #9bc3ad;
-  --color-brand-400: #6ea488;
-  --color-brand-500: #4b8569;
-  --color-brand-600: #1f4e3d;
-  --color-brand-700: #183d30;
-  --color-brand-800: #132f25;
-  --color-brand-900: #0f251e;
-  /* 管理端区分色：冷色蓝灰 */
-  --color-admin-50: #f2f6fa;
-  --color-admin-100: #e2ebf3;
-  --color-admin-200: #c5d5e6;
-  --color-admin-300: #97b4d0;
-  --color-admin-400: #6a92b8;
-  --color-admin-500: #44749a;
-  --color-admin-600: #1e4a6e;
-  --color-admin-700: #183a57;
-  --color-admin-800: #132e45;
-  --color-admin-900: #0f2436;
-  --color-sand-50: #f7f5f1;
-  --color-sand-100: #efece5;
-  --color-ink: #1a2420;
+  /* 默认 = 住户端暖橙（浅、不刺眼） */
+  --color-brand-50: #fff7f3;
+  --color-brand-100: #ffede5;
+  --color-brand-200: #ffd9c8;
+  --color-brand-300: #ffbfa3;
+  --color-brand-400: #f5a07a;
+  --color-brand-500: #e8926a;
+  --color-brand-600: #d97b52;
+  --color-brand-700: #c06642;
+  --color-brand-800: #9a5136;
+  --color-brand-900: #7a412c;
+
+  /* accent 与住户主色同系，便于待办/提醒复用 */
+  --color-accent-50: #fff7f3;
+  --color-accent-100: #ffede5;
+  --color-accent-200: #ffd9c8;
+  --color-accent-300: #ffbfa3;
+  --color-accent-400: #f5a07a;
+  --color-accent-500: #e8926a;
+  --color-accent-600: #d97b52;
+  --color-accent-700: #c06642;
+  --color-accent-800: #9a5136;
+  --color-accent-900: #7a412c;
+
+  /* 管理端政务蓝（浅） */
+  --color-admin-50: #f4f7fc;
+  --color-admin-100: #e8eef8;
+  --color-admin-200: #d4def0;
+  --color-admin-300: #b0c4e6;
+  --color-admin-400: #7fa3d9;
+  --color-admin-500: #5b8fd0;
+  --color-admin-600: #4a7fc4;
+  --color-admin-700: #3b6aad;
+  --color-admin-800: #2f558a;
+  --color-admin-900: #24426c;
+
+  /* 语义色（两端共用，偏浅） */
+  --color-success-50: #ecf8f1;
+  --color-success-100: #d8f0e2;
+  --color-success-500: #4caf7a;
+  --color-success-600: #3d9a68;
+  --color-success-700: #2f7d54;
+  --color-warning-50: #fff8eb;
+  --color-warning-100: #ffefd1;
+  --color-warning-500: #e5a84b;
+  --color-warning-600: #d4963a;
+  --color-warning-700: #b87d2c;
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fde3e3;
+  --color-danger-500: #e57373;
+  --color-danger-600: #d45c5c;
+  --color-danger-700: #b84848;
+  --color-info-50: #eff8fc;
+  --color-info-100: #d9eef8;
+  --color-info-500: #5baad4;
+  --color-info-600: #4696c2;
+  --color-info-700: #367aa3;
+
+  --color-sand-50: #f5f7fa;
+  --color-sand-100: #eef1f5;
+  --color-line: #e5e7eb;
+  --color-ink: #1f2937;
+  --color-muted: #6b7280;
   --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* 管理端：把 brand 色板映射为 admin，页面里原有 brand-* 类自动变蓝灰 */
+/* 管理端：brand / accent 全部映射为政务蓝，页面 brand-*、accent-* 自动变蓝 */
 body.theme-admin {
-  --color-brand-50: #f2f6fa;
-  --color-brand-100: #e2ebf3;
-  --color-brand-200: #c5d5e6;
-  --color-brand-300: #97b4d0;
-  --color-brand-400: #6a92b8;
-  --color-brand-500: #44749a;
-  --color-brand-600: #1e4a6e;
-  --color-brand-700: #183a57;
-  --color-brand-800: #132e45;
-  --color-brand-900: #0f2436;
+  --color-brand-50: #f4f7fc;
+  --color-brand-100: #e8eef8;
+  --color-brand-200: #d4def0;
+  --color-brand-300: #b0c4e6;
+  --color-brand-400: #7fa3d9;
+  --color-brand-500: #5b8fd0;
+  --color-brand-600: #4a7fc4;
+  --color-brand-700: #3b6aad;
+  --color-brand-800: #2f558a;
+  --color-brand-900: #24426c;
+
+  --color-accent-50: #f4f7fc;
+  --color-accent-100: #e8eef8;
+  --color-accent-200: #d4def0;
+  --color-accent-300: #b0c4e6;
+  --color-accent-400: #7fa3d9;
+  --color-accent-500: #5b8fd0;
+  --color-accent-600: #4a7fc4;
+  --color-accent-700: #3b6aad;
+  --color-accent-800: #2f558a;
+  --color-accent-900: #24426c;
+
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(68, 116, 154, 0.2), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(30, 74, 110, 0.14), transparent 50%),
-    linear-gradient(180deg, #f2f5f8 0%, #e8eef4 40%, #e2e8ef 100%);
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(74, 127, 196, 0.16), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgba(91, 143, 208, 0.1), transparent 50%),
+    linear-gradient(180deg, #f5f7fa 0%, #eef2f7 45%, #e8edf4 100%);
 }
 
 body.theme-admin::-webkit-scrollbar-thumb,
 body.theme-admin *::-webkit-scrollbar-thumb {
-  background: #9bb0c3;
+  background: #b0c4e6;
 }
 
 html,
@@ -61,10 +112,12 @@ body {
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /* 住户端：暖橙氛围 */
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(107, 164, 136, 0.18), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(31, 78, 61, 0.12), transparent 50%),
-    linear-gradient(180deg, #f3f6f4 0%, #eef2ef 40%, #e8ece9 100%);
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(232, 146, 106, 0.16), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, rgba(217, 123, 82, 0.1), transparent 50%),
+    linear-gradient(180deg, #faf7f5 0%, #f5f0eb 45%, #f0ebe6 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -77,6 +130,130 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b7c7be;
+  background: #e0c8ba;
   border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d0b0a0;
+}
+
+/* —— 交互动效 —— */
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ui-soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-500) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-brand-500) 0%, transparent);
+  }
+}
+
+.ui-page {
+  animation: ui-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-rise {
+  animation: ui-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-overlay {
+  animation: ui-fade-in 0.2s ease both;
+}
+
+.ui-dialog {
+  animation: ui-scale-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-stagger > * {
+  animation: ui-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-stagger > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.ui-stagger > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.ui-stagger > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.ui-stagger > *:nth-child(4) {
+  animation-delay: 0.14s;
+}
+.ui-stagger > *:nth-child(5) {
+  animation-delay: 0.18s;
+}
+.ui-stagger > *:nth-child(6) {
+  animation-delay: 0.22s;
+}
+.ui-stagger > *:nth-child(7) {
+  animation-delay: 0.26s;
+}
+.ui-stagger > *:nth-child(8) {
+  animation-delay: 0.3s;
+}
+
+.ui-pulse-dot {
+  animation: ui-soft-pulse 1.8s ease-out infinite;
+}
+
+@keyframes cover-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.cover-float {
+  animation: cover-float 5.5s ease-in-out infinite;
+  box-shadow:
+    0 18px 40px rgba(31, 41, 55, 0.08),
+    0 2px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-page,
+  .ui-rise,
+  .ui-overlay,
+  .ui-dialog,
+  .ui-stagger > *,
+  .ui-pulse-dot,
+  .cover-float {
+    animation: none !important;
+  }
 }

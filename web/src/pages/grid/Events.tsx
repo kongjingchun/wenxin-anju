@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+﻿import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Timeline } from '../../components/Timeline'
 import { WorkflowStepper } from '../../components/WorkflowStepper'
@@ -460,7 +460,7 @@ export function GridEvents() {
                   )}
 
                     {selected.status === 'archived' && (
-                    <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
+                    <div className="rounded-xl bg-success-50 p-4 text-sm text-success-700">
                       本案已归档。
                       <Link
                         to="/grid/archive"

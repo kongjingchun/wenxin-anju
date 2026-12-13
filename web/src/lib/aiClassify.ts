@@ -110,10 +110,10 @@ export function classifyAppeal(input: {
 }
 
 export function levelBadge(level?: EventLevel) {
-  if (!level) return { text: '待研判', className: 'bg-slate-100 text-slate-600' }
-  if (level === 1) return { text: '一级·简易民生', className: 'bg-emerald-100 text-emerald-800' }
-  if (level === 2) return { text: '二级·协同事项', className: 'bg-amber-100 text-amber-900' }
-  return { text: '三级·重大紧急', className: 'bg-rose-100 text-rose-800' }
+  if (!level) return { text: '待研判', className: 'bg-sand-100 text-muted' }
+  if (level === 1) return { text: '一级·简易民生', className: 'bg-success-100 text-success-700' }
+  if (level === 2) return { text: '二级·协同事项', className: 'bg-warning-100 text-warning-700' }
+  return { text: '三级·重大紧急', className: 'bg-danger-100 text-danger-700' }
 }
 
 export function statusLabel(status: string) {

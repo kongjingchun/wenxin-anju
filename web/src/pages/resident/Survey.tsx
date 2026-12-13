@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import {
   Badge,
   Button,
@@ -42,11 +42,11 @@ export function ResidentSurvey() {
         subtitle="参与社区线上调研，反馈服务体验与改善建议。"
         extra={
           pending.length > 0 ? (
-            <Badge className="bg-amber-100 text-amber-900">
+            <Badge className="bg-warning-100 text-warning-700">
               {pending.length} 份待填写
             </Badge>
           ) : (
-            <Badge className="bg-emerald-100 text-emerald-800">已全部参与</Badge>
+            <Badge className="bg-success-100 text-success-700">已全部参与</Badge>
           )
         }
       />
@@ -82,8 +82,8 @@ export function ResidentSurvey() {
                   <Badge
                     className={
                       voted
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-900'
+                        ? 'bg-success-100 text-success-700'
+                        : 'bg-warning-100 text-warning-700'
                     }
                   >
                     {voted ? '已填写' : '待填写'}
@@ -159,13 +159,13 @@ export function ResidentSurvey() {
                     })}
                   </div>
                 ) : (
-                  <div className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+                  <div className="mt-4 rounded-xl bg-success-50 px-4 py-3 text-sm text-success-700">
                     您已提交本问卷，所选答案：
                     <span className="font-medium">
                       {survey.options[myChoice]?.label}
                     </span>
                     {myOther ? (
-                      <div className="mt-2 text-emerald-800">
+                      <div className="mt-2 text-success-700">
                         补充意见：{myOther}
                       </div>
                     ) : null}
