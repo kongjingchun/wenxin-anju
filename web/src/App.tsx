@@ -9,6 +9,12 @@ import { ResidentSafety } from './pages/resident/Safety'
 import { ResidentAppeal } from './pages/resident/Appeal'
 import { ResidentSurvey } from './pages/resident/Survey'
 import { ResidentPoints } from './pages/resident/Points'
+import {
+  ResidentLife,
+  ResidentLifeMedical,
+  ResidentLifeSchool,
+  ResidentLifeShops,
+} from './pages/resident/Life'
 import { ResidentMine } from './pages/resident/Mine'
 import { GridDashboard } from './pages/grid/Dashboard'
 import { GridEvents } from './pages/grid/Events'
@@ -17,6 +23,7 @@ import { GridPoints } from './pages/grid/Points'
 import { GridSurvey } from './pages/grid/Survey'
 import { GridArchive } from './pages/grid/Archive'
 import { GridUsers } from './pages/grid/Users'
+import { GridMerchants } from './pages/grid/Merchants'
 
 function RoleHomeRedirect() {
   const { state } = useDemoStore()
@@ -42,10 +49,15 @@ export default function App() {
           <Route path="resident/appeal" element={<ResidentAppeal />} />
           <Route path="resident/survey" element={<ResidentSurvey />} />
           <Route path="resident/points" element={<ResidentPoints />} />
+          <Route path="resident/life" element={<ResidentLife />} />
+          <Route path="resident/life/shops" element={<ResidentLifeShops />} />
+          <Route path="resident/life/school" element={<ResidentLifeSchool />} />
+          <Route path="resident/life/medical" element={<ResidentLifeMedical />} />
           <Route path="resident/mine" element={<ResidentMine />} />
           <Route path="grid" element={<GridDashboard />} />
           <Route path="grid/events" element={<GridEvents />} />
           <Route path="grid/users" element={<GridUsers />} />
+          <Route path="grid/merchants" element={<GridMerchants />} />
           <Route path="grid/vehicle" element={<GridVehicle />} />
           <Route path="grid/points" element={<GridPoints />} />
           <Route path="grid/survey" element={<GridSurvey />} />

@@ -174,24 +174,9 @@ export function LoginPage() {
             key={isAdmin ? 'admin' : 'resident'}
             className="cover-float relative mt-8 max-w-xl overflow-hidden rounded-[1.75rem]"
           >
-            <div
-              className={`absolute inset-0 opacity-80 ${
-                isAdmin
-                  ? 'bg-gradient-to-br from-admin-100/70 via-transparent to-admin-50/40'
-                  : 'bg-gradient-to-br from-brand-100/70 via-transparent to-brand-50/40'
-              }`}
-            />
             <img
-              src={
-                isAdmin
-                  ? '/illustrations/cover-admin-community.jpg'
-                  : '/illustrations/cover-sanxin-community.jpg'
-              }
-              alt={
-                isAdmin
-                  ? '社区工作者在温新公寓开展服务'
-                  : '外卖骑手与快递员在温新公寓社区'
-              }
+              src="/illustrations/cover-login.jpg"
+              alt="创客社区：做好政策的最后一公里"
               className="relative z-[1] w-full object-cover object-center"
               draggable={false}
             />

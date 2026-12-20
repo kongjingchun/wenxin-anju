@@ -1,4 +1,5 @@
 import type { DemoState } from '../types'
+import { SEED_MERCHANTS } from './merchants'
 
 const now = Date.now()
 const day = 24 * 60 * 60 * 1000
@@ -7,7 +8,7 @@ function iso(offsetMs = 0) {
   return new Date(now + offsetMs).toISOString()
 }
 
-export const SEED_VERSION = 10
+export const SEED_VERSION = 12
 
 export function createSeedState(): DemoState {
   return {
@@ -173,6 +174,8 @@ export function createSeedState(): DemoState {
           confidence: 0.86,
           reasons: ['涉及充电设施协同维修', '需联动物业/所属公司'],
           action: '上报管理员，联动物业/所属公司协同处置',
+          replyDraft:
+            '您好，根据您的诉求，工作人员已查看充电设施情况，并通知物业尽快检修。维修期间请改用其他可用充电点，感谢理解。',
         },
         handleNote: '已联系物业电工，预约明日上午检修。',
         timeline: [
@@ -213,6 +216,8 @@ export function createSeedState(): DemoState {
           confidence: 0.93,
           reasons: ['政策咨询类简易民生事项', '可当场答复'],
           action: '管理员当场处置答复',
+          replyDraft:
+            '您好，根据您的咨询，工作人员已核对相关办理说明，并将通过电话或当面方式告知材料与窗口时间。如需补充材料，请保持电话畅通。',
         },
         handleNote: '已告知材料清单与每周二、四办理窗口时间。',
         followupSatisfied: true,
@@ -299,6 +304,7 @@ export function createSeedState(): DemoState {
         cost: 20,
         stock: 40,
         description: '社区统一储备日用品',
+        image: '/illustrations/redeem/tissue.svg',
       },
       {
         id: 'g2',
@@ -306,6 +312,7 @@ export function createSeedState(): DemoState {
         cost: 35,
         stock: 18,
         description: '线下定点领取',
+        image: '/illustrations/redeem/laundry.svg',
       },
       {
         id: 'g3',
@@ -313,6 +320,7 @@ export function createSeedState(): DemoState {
         cost: 50,
         stock: 10,
         description: '适合户外就业群体',
+        image: '/illustrations/redeem/sunscreen.svg',
       },
       {
         id: 'g4',
@@ -320,8 +328,10 @@ export function createSeedState(): DemoState {
         cost: 60,
         stock: 8,
         description: '耐耗生活用品',
+        image: '/illustrations/redeem/thermos.svg',
       },
     ],
+    merchants: SEED_MERCHANTS,
     redeemOrders: [
       {
         id: 'o1',

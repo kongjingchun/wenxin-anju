@@ -6,6 +6,7 @@ export interface AiClassifyResult {
   reasons: string[]
   action: string
   label: string
+  replyDraft: string
 }
 
 const LEVEL_META: Record<
@@ -106,7 +107,41 @@ export function classifyAppeal(input: {
     reasons: reasons.slice(0, 4),
     action: LEVEL_META[level].action,
     label: LEVEL_META[level].label,
+    replyDraft: buildReplyDraft({
+      title: input.title,
+      content: input.content,
+      category: input.category,
+      level,
+    }),
   }
+}
+
+export function buildReplyDraft(input: {
+  title: string
+  content: string
+  category?: string
+  level: EventLevel
+}): string {
+  const text = `${input.title} ${input.content} ${input.category ?? ''}`
+  if (text.includes('噪音') || text.includes('扰民')) {
+    return '您好，根据您的诉求，工作人员已第一时间查看，并提示相关住户注意邻里和谐，物业人员加强巡逻。如仍有影响，请继续反馈具体时段，我们将跟进处置。'
+  }
+  if (text.includes('充电')) {
+    return '您好，根据您的诉求，工作人员已查看充电设施情况，并通知物业尽快检修。维修期间请改用其他可用充电点，感谢理解。'
+  }
+  if (text.includes('垃圾') || text.includes('堆放') || text.includes('环境')) {
+    return '您好，根据您的诉求，工作人员已现场查看，并安排保洁/物业及时清理。后续将加强巡查，感谢您对园区环境的关注。'
+  }
+  if (text.includes('咨询') || text.includes('政策') || text.includes('材料') || input.category === '生活服务') {
+    return '您好，根据您的咨询，工作人员已核对相关办理说明，并将通过电话或当面方式告知材料与窗口时间。如需补充材料，请保持电话畅通。'
+  }
+  if (input.level === 3 || text.includes('隐患') || text.includes('焦糊') || text.includes('漏电')) {
+    return '您好，根据您反映的情况，工作人员已第一时间到场核查，并按安全应急流程联动处置。请先远离风险区域，等待进一步通知。'
+  }
+  if (input.level === 2) {
+    return '您好，根据您的诉求，工作人员已登记受理，并将联动物业及相关单位协同处理。处理进展会及时反馈，请您留意回访。'
+  }
+  return '您好，根据您的诉求，工作人员已第一时间查看并登记处理。如情况有变化，欢迎继续补充说明，我们将尽快反馈结果。'
 }
 
 export function levelBadge(level?: EventLevel) {

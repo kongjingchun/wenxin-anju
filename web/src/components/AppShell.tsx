@@ -10,6 +10,7 @@ const residentNav = [
   { to: '/resident/appeal', label: '诉求' },
   { to: '/resident/survey', label: '需求问卷' },
   { to: '/resident/points', label: '公益积分' },
+  { to: '/resident/life', label: '生活服务' },
   { to: '/resident/mine', label: '我的' },
 ]
 
@@ -17,6 +18,7 @@ const gridNav = [
   { to: '/grid', end: true, label: '工作台' },
   { to: '/grid/events', label: '事件处置' },
   { to: '/grid/users', label: '用户管理' },
+  { to: '/grid/merchants', label: '商户管理' },
   { to: '/grid/vehicle', label: '车辆台账' },
   { to: '/grid/points', label: '积分运营' },
   { to: '/grid/survey', label: '需求问卷' },

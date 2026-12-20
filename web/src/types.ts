@@ -86,6 +86,8 @@ export interface AppealEvent {
     confidence: number
     reasons: string[]
     action: string
+    /** AI 生成的住户回复话术，仅供管理员参考 */
+    replyDraft?: string
   }
   handleNote?: string
   followupSatisfied?: boolean | null
@@ -118,6 +120,24 @@ export interface RedeemItem {
   cost: number
   stock: number
   description: string
+  image: string
+}
+
+export type MerchantVenue = 'D15生活美学馆' | '兴泉汇'
+export type MerchantStatus = 'open' | 'renovating'
+
+export interface Merchant {
+  id: string
+  venue: MerchantVenue
+  doorNo: string
+  name: string
+  category: string
+  contact: string
+  phone: string
+  address: string
+  status: MerchantStatus
+  /** 商户向三新人群提供的服务，如免费热水、免费充电 */
+  services: string[]
 }
 
 export interface RedeemOrder {
@@ -174,6 +194,7 @@ export interface DemoState {
   pointsSubmissions: PointsSubmission[]
   redeemItems: RedeemItem[]
   redeemOrders: RedeemOrder[]
+  merchants: Merchant[]
   surveys: Survey[]
   schedule: ScheduleDay[]
   careAlerts: CareAlert[]

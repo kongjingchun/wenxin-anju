@@ -23,7 +23,7 @@ export function GridDashboard() {
         subtitle="汇总待办、三级事件分布与 AI 未诉先办关怀提示，支撑接诉即办与主动治理。"
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Stat
           label="在办事件"
           value={open.length}
@@ -145,7 +145,7 @@ export function GridDashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-5">
         <Link to="/grid/events">
           <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
             <div className="font-semibold text-brand-800">事件处置</div>

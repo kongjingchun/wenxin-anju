@@ -172,10 +172,17 @@ export function ResidentPoints() {
                 key={item.id}
                 className="flex items-center justify-between gap-3 rounded-xl bg-brand-50/70 px-3 py-3"
               >
-                <div>
-                  <div className="font-medium text-brand-800">{item.name}</div>
-                  <div className="text-xs text-slate-500">
-                    {item.cost} 积分 · 库存 {item.stock} · {item.description}
+                <div className="flex min-w-0 items-center gap-3">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-brand-100"
+                  />
+                  <div className="min-w-0">
+                    <div className="font-medium text-brand-800">{item.name}</div>
+                    <div className="text-xs text-slate-500">
+                      {item.cost} 积分 · 库存 {item.stock} · {item.description}
+                    </div>
                   </div>
                 </div>
                 <Button

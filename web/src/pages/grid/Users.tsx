@@ -377,7 +377,9 @@ export function GridUsers() {
               <table className="min-w-full text-left text-sm">
                 <thead className="text-xs text-slate-500">
                   <tr>
-                    <th className="px-2 py-2">姓名</th>
+                    <th className="sticky left-0 z-20 bg-white px-2 py-2 shadow-[6px_0_8px_-6px_rgba(15,36,54,0.12)]">
+                      姓名
+                    </th>
                     <th className="px-2 py-2">性别</th>
                     <th className="px-2 py-2">房号</th>
                     <th className="px-2 py-2">单位</th>
@@ -398,17 +400,19 @@ export function GridUsers() {
                         r.disabled ? 'opacity-70' : ''
                       }`}
                     >
-                      <td className="px-2 py-3 font-medium text-brand-800">
+                      <td className="sticky left-0 z-10 whitespace-nowrap bg-white px-2 py-3 font-medium text-brand-800 shadow-[6px_0_8px_-6px_rgba(15,36,54,0.12)]">
                         {r.name}
                       </td>
-                      <td className="px-2 py-3">{r.gender}</td>
-                      <td className="px-2 py-3">{r.room}</td>
-                      <td className="px-2 py-3">{r.unit}</td>
+                      <td className="whitespace-nowrap px-2 py-3">{r.gender}</td>
+                      <td className="whitespace-nowrap px-2 py-3">{r.room}</td>
+                      <td className="whitespace-nowrap px-2 py-3">{r.unit}</td>
                       <td className="whitespace-nowrap px-2 py-3">
                         {r.phone || r.phoneMasked}
                       </td>
-                      <td className="px-2 py-3">{r.idCardMasked}</td>
-                      <td className="px-2 py-3">
+                      <td className="whitespace-nowrap px-2 py-3">
+                        {r.idCardMasked}
+                      </td>
+                      <td className="whitespace-nowrap px-2 py-3">
                         {r.disabled ? (
                           <Badge className="bg-danger-100 text-danger-700">已禁用</Badge>
                         ) : (
@@ -417,7 +421,7 @@ export function GridUsers() {
                           </Badge>
                         )}
                       </td>
-                      <td className="px-2 py-3">
+                      <td className="whitespace-nowrap px-2 py-3">
                         {r.safetySigned ? (
                           <Badge className="bg-success-100 text-success-700">
                             已签署
@@ -428,27 +432,29 @@ export function GridUsers() {
                           </Badge>
                         )}
                       </td>
-                      <td className="px-2 py-3">{r.points}</td>
-                      <td className="px-2 py-3">{vehicleCount(r.id)}</td>
+                      <td className="whitespace-nowrap px-2 py-3">{r.points}</td>
+                      <td className="whitespace-nowrap px-2 py-3">
+                        {vehicleCount(r.id)}
+                      </td>
                       <td className="px-2 py-3">
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-nowrap items-center gap-1 whitespace-nowrap">
                           <Button
                             variant="secondary"
-                            className="px-2 py-1 text-xs"
+                            className="shrink-0 px-2 py-1 text-xs"
                             onClick={() => openEditResident(r)}
                           >
                             编辑
                           </Button>
                           <Button
                             variant="secondary"
-                            className="px-2 py-1 text-xs"
+                            className="shrink-0 px-2 py-1 text-xs"
                             onClick={() => onToggleResident(r)}
                           >
                             {r.disabled ? '启用' : '禁用'}
                           </Button>
                           <Button
                             variant="danger"
-                            className="px-2 py-1 text-xs"
+                            className="shrink-0 px-2 py-1 text-xs"
                             onClick={() => onDeleteResident(r)}
                           >
                             删除
@@ -468,7 +474,9 @@ export function GridUsers() {
             <table className="min-w-full text-left text-sm">
               <thead className="text-xs text-slate-500">
                 <tr>
-                  <th className="px-2 py-2">姓名</th>
+                  <th className="sticky left-0 z-20 bg-white px-2 py-2 shadow-[6px_0_8px_-6px_rgba(15,36,54,0.12)]">
+                    姓名
+                  </th>
                   <th className="px-2 py-2">性别</th>
                   <th className="px-2 py-2">职务</th>
                   <th className="px-2 py-2">登录账号</th>
@@ -485,7 +493,7 @@ export function GridUsers() {
                       g.disabled ? 'opacity-70' : ''
                     }`}
                   >
-                    <td className="px-2 py-3 font-medium text-brand-800">
+                    <td className="sticky left-0 z-10 whitespace-nowrap bg-white px-2 py-3 font-medium text-brand-800 shadow-[6px_0_8px_-6px_rgba(15,36,54,0.12)]">
                       {g.name}
                       {g.id === state.currentGridStaffId && state.loggedIn ? (
                         <Badge className="ml-2 bg-brand-100 text-brand-800">
@@ -493,13 +501,13 @@ export function GridUsers() {
                         </Badge>
                       ) : null}
                     </td>
-                    <td className="px-2 py-3">{g.gender}</td>
-                    <td className="px-2 py-3">{g.title}</td>
-                    <td className="px-2 py-3">{g.account}</td>
+                    <td className="whitespace-nowrap px-2 py-3">{g.gender}</td>
+                    <td className="whitespace-nowrap px-2 py-3">{g.title}</td>
+                    <td className="whitespace-nowrap px-2 py-3">{g.account}</td>
                     <td className="whitespace-nowrap px-2 py-3">
                       {g.phone || g.phoneMasked}
                     </td>
-                    <td className="px-2 py-3">
+                    <td className="whitespace-nowrap px-2 py-3">
                       {g.disabled ? (
                         <Badge className="bg-danger-100 text-danger-700">已禁用</Badge>
                       ) : (
@@ -509,24 +517,24 @@ export function GridUsers() {
                       )}
                     </td>
                     <td className="px-2 py-3">
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-nowrap items-center gap-1 whitespace-nowrap">
                         <Button
                           variant="secondary"
-                          className="px-2 py-1 text-xs"
+                          className="shrink-0 px-2 py-1 text-xs"
                           onClick={() => openEditStaff(g)}
                         >
                           编辑
                         </Button>
                         <Button
                           variant="secondary"
-                          className="px-2 py-1 text-xs"
+                          className="shrink-0 px-2 py-1 text-xs"
                           onClick={() => onToggleStaff(g)}
                         >
                           {g.disabled ? '启用' : '禁用'}
                         </Button>
                         <Button
                           variant="danger"
-                          className="px-2 py-1 text-xs"
+                          className="shrink-0 px-2 py-1 text-xs"
                           onClick={() => onDeleteStaff(g)}
                         >
                           删除

@@ -10,6 +10,7 @@ const shortcuts = [
   { to: '/resident/vehicle', title: '车辆备案', desc: '电动车登记与审核进度' },
   { to: '/resident/safety', title: '安全签署', desc: '阅读告知并电子签名' },
   { to: '/resident/points', title: '顺手公益', desc: '随手拍与积分兑换' },
+  { to: '/resident/life', title: '生活服务', desc: '入学就医与温馨商户' },
   { to: '/resident/mine', title: '个人中心', desc: '档案与服务记录' },
 ]
 
@@ -135,7 +136,11 @@ export function ResidentHome() {
         </div>
       </div>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div
+        className={`mb-6 grid grid-cols-2 gap-3 sm:gap-4 ${
+          currentResident.safetySigned ? '' : 'sm:grid-cols-3'
+        }`}
+      >
         <Stat
           label="进行中诉求"
           value={openEvents.length}
@@ -152,19 +157,17 @@ export function ResidentHome() {
           }
           onClick={() => navigate('/resident/vehicle')}
         />
-        <Stat
-          label="待办提醒"
-          value={currentResident.safetySigned ? '无强制待办' : '安全告知未签'}
-          hint={currentResident.safetySigned ? '进入个人中心' : '点击去签署'}
-          onClick={() =>
-            navigate(
-              currentResident.safetySigned ? '/resident/mine' : '/resident/safety',
-            )
-          }
-        />
+        {!currentResident.safetySigned ? (
+          <Stat
+            label="待办提醒"
+            value="安全告知未签"
+            hint="点击去签署"
+            onClick={() => navigate('/resident/safety')}
+          />
+        ) : null}
       </div>
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
         {shortcuts.map((item) => (
           <Link key={item.to} to={item.to}>
             <Card className="h-full p-4 transition hover:-translate-y-0.5 hover:border-brand-300">

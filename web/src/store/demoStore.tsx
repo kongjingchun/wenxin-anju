@@ -17,6 +17,7 @@ import type {
   EventSource,
   EventStatus,
   GridStaff,
+  Merchant,
   PointsSubmission,
   RedeemOrder,
   Resident,
@@ -117,6 +118,7 @@ interface DemoStoreValue {
   submitCheckin: (title: string) => void
   reviewPoints: (id: string, approve: boolean, points?: number) => void
   redeemItem: (itemId: string) => string | null
+  setRedeemStock: (itemId: string, stock: number) => string | null
   pickupOrder: (orderId: string) => void
   voteSurvey: (
     surveyId: string,
@@ -129,6 +131,9 @@ interface DemoStoreValue {
     options: string[]
   }) => void
   handleCareAlert: (id: string) => void
+  addMerchant: (input: Omit<Merchant, 'id'>) => Merchant
+  updateMerchant: (merchantId: string, patch: Partial<Omit<Merchant, 'id'>>) => string | null
+  removeMerchant: (merchantId: string) => string | null
 }
 
 const DemoStoreContext = createContext<DemoStoreValue | null>(null)
@@ -544,6 +549,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
                 confidence: ai.confidence,
                 reasons: ai.reasons,
                 action: ai.action,
+                replyDraft: ai.replyDraft,
               },
               status: 'handling',
               timeline: [
@@ -780,6 +786,19 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         })
         return err
       },
+      setRedeemStock: (itemId, stock) => {
+        const next = Number(stock)
+        if (!Number.isInteger(next) || next < 0) return '库存需为大于等于 0 的整数'
+        const exists = state.redeemItems.some((g) => g.id === itemId)
+        if (!exists) return '兑换物品不存在'
+        patch((s) => ({
+          ...s,
+          redeemItems: s.redeemItems.map((g) =>
+            g.id === itemId ? { ...g, stock: next } : g,
+          ),
+        }))
+        return null
+      },
       pickupOrder: (orderId) =>
         patch((s) => ({
           ...s,
@@ -853,6 +872,31 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             c.id === id ? { ...c, handled: true } : c,
           ),
         })),
+      addMerchant: (input) => {
+        const merchant: Merchant = { ...input, id: uid('m') }
+        patch((s) => ({ ...s, merchants: [merchant, ...(s.merchants ?? [])] }))
+        return merchant
+      },
+      updateMerchant: (merchantId, next) => {
+        const exists = (state.merchants ?? []).some((m) => m.id === merchantId)
+        if (!exists) return '商户不存在'
+        patch((s) => ({
+          ...s,
+          merchants: (s.merchants ?? []).map((m) =>
+            m.id === merchantId ? { ...m, ...next } : m,
+          ),
+        }))
+        return null
+      },
+      removeMerchant: (merchantId) => {
+        const exists = (state.merchants ?? []).some((m) => m.id === merchantId)
+        if (!exists) return '商户不存在'
+        patch((s) => ({
+          ...s,
+          merchants: (s.merchants ?? []).filter((m) => m.id !== merchantId),
+        }))
+        return null
+      },
     }
   }, [state, currentResident, currentGridStaff, patch])
 

@@ -128,6 +128,29 @@ export function ResidentVehicle() {
           </p>
         </Card>
       </div>
+
+      <Card className="mt-6 p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="font-semibold text-brand-800">
+            海淀区温泉镇电动车商户联动
+          </h3>
+          <Badge className="bg-warning-100 text-warning-700">后续可增加 · 当前为愿景</Badge>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+          规划中的服务方向：方便温新公寓新就业群体就近前往电动车商户，开展免费电池检测。本期仅作愿景展示，尚未接通真实商户名单与实时地图。
+        </p>
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <div className="rounded-xl bg-brand-50/80 px-3 py-3 text-sm text-brand-900">
+            就近查找镇域电动车服务点
+          </div>
+          <div className="rounded-xl bg-brand-50/80 px-3 py-3 text-sm text-brand-900">
+            预约或到店进行免费电池检测
+          </div>
+          <div className="rounded-xl bg-brand-50/80 px-3 py-3 text-sm text-brand-900">
+            与车辆备案、安全宣传联动提醒
+          </div>
+        </div>
+      </Card>
     </div>
   )
 }

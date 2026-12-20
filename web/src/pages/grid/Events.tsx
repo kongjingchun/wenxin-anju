@@ -358,6 +358,42 @@ export function GridEvents() {
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
+                  {selected.ai.replyDraft ? (
+                    <div className="mt-4 rounded-xl bg-white/80 p-3">
+                      <div className="mb-1 text-sm font-medium text-brand-800">
+                        回复话术（参考稿，确认后再告知住户）
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-700">
+                        {selected.ai.replyDraft}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Button
+                          variant="secondary"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(
+                                selected.ai?.replyDraft ?? '',
+                              )
+                              setToast('已复制回复话术')
+                            } catch {
+                              setToast('复制失败，请手动选择话术文本')
+                            }
+                          }}
+                        >
+                          复制话术
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            setHandleNote(selected.ai?.replyDraft ?? '')
+                            setToast('已填入处置说明，确认后可标记处置完成')
+                          }}
+                        >
+                          填入处置说明
+                        </Button>
+                      </div>
+                    </div>
+                  ) : null}
                 </Card>
               ) : null}
 
