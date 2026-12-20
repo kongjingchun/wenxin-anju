@@ -155,8 +155,3 @@ const RAW: MerchantSeed[] = [
 ]
 
 export const SEED_MERCHANTS = buildMerchants(RAW)
-
-export function merchantMapUrl(merchant: Pick<Merchant, 'venue' | 'name' | 'address'>) {
-  const keyword = encodeURIComponent(`${merchant.venue} ${merchant.name} ${merchant.address}`)
-  return `https://uri.amap.com/search?keyword=${keyword}`
-}

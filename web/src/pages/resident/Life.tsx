@@ -9,7 +9,7 @@ import {
   PageHeader,
   Select,
 } from '../../components/ui'
-import { merchantMapUrl, merchantServices } from '../../data/merchants'
+import { merchantServices } from '../../data/merchants'
 import { MEDICAL_POLICY, SCHOOL_POLICY } from '../../data/lifePolicies'
 import { useDemoStore } from '../../store/demoStore'
 
@@ -17,7 +17,7 @@ const LIFE_ENTRIES = [
   {
     to: '/resident/life/shops',
     title: '温馨商户',
-    desc: '查看温泉镇合作商户、提供服务与前往路线',
+    desc: '查看温泉镇合作商户与提供服务',
   },
   {
     to: '/resident/life/school',
@@ -245,20 +245,6 @@ export function ResidentLifeShops() {
                   联系人 {m.contact} · {m.phone}
                 </div>
                 <div className="mt-1 text-xs text-slate-400">{m.address}</div>
-                {open ? (
-                  <a
-                    href={merchantMapUrl(m)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 inline-flex"
-                  >
-                    <Button variant="secondary">一键前往</Button>
-                  </a>
-                ) : (
-                  <p className="mt-3 text-xs text-slate-500">
-                    装修未营业，暂不开放前往。
-                  </p>
-                )}
               </Card>
             )
           })}
