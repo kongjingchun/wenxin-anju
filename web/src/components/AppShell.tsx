@@ -17,12 +17,12 @@ const residentNav = [
 const gridNav = [
   { to: '/grid', end: true, label: '工作台' },
   { to: '/grid/events', label: '事件处置' },
+  { to: '/grid/archive', label: '归档回头看' },
   { to: '/grid/users', label: '用户管理' },
   { to: '/grid/merchants', label: '商户管理' },
   { to: '/grid/vehicle', label: '车辆台账' },
   { to: '/grid/points', label: '积分运营' },
   { to: '/grid/survey', label: '需求问卷' },
-  { to: '/grid/archive', label: '归档回头看' },
 ]
 
 export function AppShell() {
