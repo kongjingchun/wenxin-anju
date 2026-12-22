@@ -176,8 +176,8 @@ export function LoginPage() {
           >
             <img
               src="/illustrations/cover-login.jpg"
-              alt="创客社区：做好政策的最后一公里"
-              className="relative z-[1] w-full object-cover object-center"
+              alt="创客社区：做好服务的最后一公里"
+              className="relative z-[1] w-full object-contain object-center"
               draggable={false}
             />
           </div>

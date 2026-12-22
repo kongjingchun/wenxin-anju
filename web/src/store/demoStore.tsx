@@ -115,7 +115,7 @@ interface DemoStoreValue {
     description: string
     imageDataUrl?: string
   }) => void
-  submitCheckin: (title: string) => void
+  submitCheckin: (title: string) => string | null
   reviewPoints: (id: string, approve: boolean, points?: number) => void
   redeemItem: (itemId: string) => string | null
   setRedeemStock: (itemId: string, stock: number) => string | null
@@ -696,7 +696,14 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           }
           return { ...s, pointsSubmissions: [item, ...s.pointsSubmissions] }
         }),
-      submitCheckin: (title) =>
+      submitCheckin: (title) => {
+        const pending = state.pointsSubmissions.some(
+          (p) =>
+            p.residentId === state.currentResidentId &&
+            p.type === 'checkin' &&
+            p.status === 'pending',
+        )
+        if (pending) return '已有待审核的志愿签到，请等待社区审核'
         patch((s) => {
           const item: PointsSubmission = {
             id: uid('p'),
@@ -705,21 +712,14 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
               s.residents.find((r) => r.id === s.currentResidentId)?.name ?? '',
             type: 'checkin',
             title,
-            description: '现场签到成功',
+            description: '已提交志愿活动现场签到，等待社区审核',
             createdAt: new Date().toISOString(),
-            status: 'approved',
-            points: 10,
+            status: 'pending',
           }
-          return {
-            ...s,
-            pointsSubmissions: [item, ...s.pointsSubmissions],
-            residents: s.residents.map((r) =>
-              r.id === s.currentResidentId
-                ? { ...r, points: r.points + 10 }
-                : r,
-            ),
-          }
-        }),
+          return { ...s, pointsSubmissions: [item, ...s.pointsSubmissions] }
+        })
+        return null
+      },
       reviewPoints: (id, approve, points = 15) =>
         patch((s) => {
           const target = s.pointsSubmissions.find((p) => p.id === id)
@@ -732,6 +732,12 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
                     ...p,
                     status: approve ? 'approved' : 'rejected',
                     points: approve ? points : 0,
+                    description:
+                      p.type === 'checkin'
+                        ? approve
+                          ? '志愿活动现场签到审核通过'
+                          : '志愿活动现场签到未通过审核'
+                        : p.description,
                   }
                 : p,
             ),

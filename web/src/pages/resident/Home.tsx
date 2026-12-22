@@ -4,6 +4,14 @@ import { formatDateTime } from '../../lib/format'
 import { statusLabel } from '../../lib/aiClassify'
 import { useDemoStore } from '../../store/demoStore'
 
+const bannerPhrases = ['硬件提质', '服务增效', '管理规范', '暖心赋能', '基层融入']
+
+const serviceHotlines = [
+  { label: '镇长热线', phone: '62452345' },
+  { label: '创客社区书记热线', phone: '62468594' },
+  { label: '物业公司热线', phone: '82490015' },
+]
+
 const shortcuts = [
   { to: '/resident/appeal', title: '诉求提报', desc: '24小时一键直达社区' },
   { to: '/resident/survey', title: '需求问卷', desc: '参与社区调研投票' },
@@ -29,7 +37,7 @@ export function ResidentHome() {
     <div>
       <PageHeader
         title={`你好，${currentResident.name}`}
-        subtitle="温新公寓新就业群体专属轻量化服务台：安全管理、住户服务、社区融入、诉求闭环。"
+        subtitle="欢迎回到温新公寓，创客社区、小镇物业、小镇公租房服务站竭诚为您提供舒适便捷、安全幸福的居住环境。"
       />
 
       <div className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 text-white shadow-lg">
@@ -37,9 +45,19 @@ export function ResidentHome() {
           <div>
             <div className="text-sm text-brand-100">AI + 社区治理 · 场景落地</div>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">温新公寓</h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-50/95">
-              围绕电动车安全、安全承诺、接诉即办与公益积分，展示基层治理智能化路径。
-            </p>
+            <div className="mt-4 grid max-w-xl grid-cols-3 gap-x-3 gap-y-2 text-sm font-medium tracking-[0.08em] text-white sm:flex sm:flex-wrap sm:items-center sm:gap-y-2">
+              {bannerPhrases.map((phrase, index) => (
+                <span key={phrase} className="inline-flex items-center whitespace-nowrap">
+                  {phrase}
+                  {index < bannerPhrases.length - 1 ? (
+                    <span
+                      className="mx-3 hidden h-3.5 w-px bg-white/40 sm:block"
+                      aria-hidden
+                    />
+                  ) : null}
+                </span>
+              ))}
+            </div>
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -219,6 +237,32 @@ export function ResidentHome() {
             ))}
           </div>
         )}
+      </Card>
+
+      <Card className="mt-6 overflow-hidden p-0">
+        <div className="bg-gradient-to-r from-brand-700 to-brand-500 px-5 py-4 text-white">
+          <div className="text-sm text-brand-100">海淀温泉</div>
+          <h3 className="mt-1 text-xl font-semibold tracking-tight">便民服务卡</h3>
+        </div>
+        <div className="p-5">
+          <p className="text-sm leading-relaxed text-slate-600">
+            为保障您在温泉镇居住、生活和工作更加舒适便捷、安全幸福，当您遇到困难时，请拨打以下热线：
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {serviceHotlines.map((item) => (
+              <a
+                key={item.phone}
+                href={`tel:${item.phone}`}
+                className="rounded-xl bg-brand-50/80 px-4 py-3 transition hover:bg-brand-100"
+              >
+                <div className="text-xs text-slate-500">{item.label}</div>
+                <div className="mt-1 text-lg font-semibold tracking-wide text-brand-800">
+                  {item.phone}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </Card>
     </div>
   )

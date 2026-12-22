@@ -8,7 +8,7 @@ function iso(offsetMs = 0) {
   return new Date(now + offsetMs).toISOString()
 }
 
-export const SEED_VERSION = 12
+export const SEED_VERSION = 13
 
 export function createSeedState(): DemoState {
   return {
@@ -304,7 +304,7 @@ export function createSeedState(): DemoState {
         cost: 20,
         stock: 40,
         description: '社区统一储备日用品',
-        image: '/illustrations/redeem/tissue.svg',
+        image: '/illustrations/redeem/tissue.jpg',
       },
       {
         id: 'g2',
@@ -312,7 +312,7 @@ export function createSeedState(): DemoState {
         cost: 35,
         stock: 18,
         description: '线下定点领取',
-        image: '/illustrations/redeem/laundry.svg',
+        image: '/illustrations/redeem/laundry.jpg',
       },
       {
         id: 'g3',
@@ -320,7 +320,7 @@ export function createSeedState(): DemoState {
         cost: 50,
         stock: 10,
         description: '适合户外就业群体',
-        image: '/illustrations/redeem/sunscreen.svg',
+        image: '/illustrations/redeem/sunscreen.jpg',
       },
       {
         id: 'g4',
@@ -328,7 +328,7 @@ export function createSeedState(): DemoState {
         cost: 60,
         stock: 8,
         description: '耐耗生活用品',
-        image: '/illustrations/redeem/thermos.svg',
+        image: '/illustrations/redeem/thermos.jpg',
       },
     ],
     merchants: SEED_MERCHANTS,

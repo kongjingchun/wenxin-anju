@@ -75,7 +75,7 @@ export function ResidentPoints() {
     <div>
       <PageHeader
         title="顺手公益积分"
-        subtitle="积分获取仅开放园区环境治理随手拍、社区志愿活动现场签到两类场景；兑换物资线下定点核销。"
+        subtitle="积分获取仅开放园区环境治理随手拍、社区志愿活动现场签到两类场景，均需社区审核后发放；兑换物资线下定点核销。"
         extra={
           <div className="flex items-center gap-2">
             <Badge className="bg-brand-100 text-brand-800">
@@ -155,11 +155,11 @@ export function ResidentPoints() {
             <Button
               variant="secondary"
               onClick={() => {
-                submitCheckin('社区志愿活动现场签到')
-                setMsg('签到成功，已发放 10 积分')
+                const err = submitCheckin('社区志愿活动现场签到')
+                setMsg(err ?? '签到已提交，等待社区审核后发放 10 积分')
               }}
             >
-              志愿活动现场签到 +10
+              志愿活动现场签到
             </Button>
           </div>
         </Card>
@@ -176,7 +176,7 @@ export function ResidentPoints() {
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-brand-100"
+                    className="h-16 w-16 shrink-0 rounded-xl bg-white object-contain ring-1 ring-brand-100"
                   />
                   <div className="min-w-0">
                     <div className="font-medium text-brand-800">{item.name}</div>

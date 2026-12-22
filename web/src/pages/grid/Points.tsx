@@ -76,7 +76,7 @@ export function GridPoints() {
     <div>
       <PageHeader
         title="积分运营"
-        subtitle="随手拍经人工核实后发放积分；同一问题仅首位有效提交可获积分。兑换物资线下定点核销。"
+        subtitle="随手拍和志愿签到经人工审核后发放积分；同一问题仅首位有效提交可获积分。兑换物资线下定点核销。"
         extra={
           <Button variant="secondary" onClick={() => navigate('/grid')}>
             返回工作台
@@ -86,9 +86,9 @@ export function GridPoints() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Stat
-          label="待审核随手拍"
+          label="待审核提交"
           value={pending.length}
-          hint="核实后发放积分"
+          hint="审核后发放积分"
         />
         <Stat
           label="待核销兑换"
@@ -107,9 +107,9 @@ export function GridPoints() {
         <Card className="p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-brand-800">待审核随手拍</h3>
+              <h3 className="font-semibold text-brand-800">待审核提交</h3>
               <p className="mt-1 text-xs text-slate-500">
-                现场核实通过后发放 15 积分
+                随手拍通过发放 15 积分，志愿签到通过发放 10 积分
               </p>
             </div>
             <Badge className="bg-warning-100 text-warning-700">
@@ -163,8 +163,12 @@ export function GridPoints() {
                         {p.residentName} · {formatDateTime(p.createdAt)}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <Button onClick={() => reviewPoints(p.id, true, 15)}>
-                          通过 +15
+                        <Button
+                          onClick={() =>
+                            reviewPoints(p.id, true, p.type === 'checkin' ? 10 : 15)
+                          }
+                        >
+                          通过 +{p.type === 'checkin' ? 10 : 15}
                         </Button>
                         <Button
                           variant="secondary"
@@ -206,7 +210,7 @@ export function GridPoints() {
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="h-12 w-12 shrink-0 rounded-xl bg-white object-cover ring-1 ring-brand-100"
+                        className="h-12 w-12 shrink-0 rounded-xl bg-white object-contain ring-1 ring-brand-100"
                       />
                     ) : null}
                     <div className="min-w-0 flex-1">

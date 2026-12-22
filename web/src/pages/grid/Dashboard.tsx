@@ -168,7 +168,7 @@ export function GridDashboard() {
           <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
             <div className="font-semibold text-brand-800">积分审核</div>
             <p className="mt-2 text-sm text-slate-500">
-              待审随手拍 {pendingPoints.length} 条 · 待核销 {pickups.length} 单
+              待审提交 {pendingPoints.length} 条 · 待核销 {pickups.length} 单
             </p>
             <div className="mt-3 text-xs font-medium text-brand-600">进入 →</div>
           </Card>
