@@ -50,7 +50,7 @@ const LIFE_ENTRIES = [
   },
   {
     to: '/resident/life/permit',
-    title: '北京居住证',
+    title: '居住证办理',
     desc: '了解申领条件、材料清单与办理渠道',
     points: [
       '居住满 6 个月等申领条件',
@@ -177,7 +177,7 @@ export function ResidentLifePermit() {
   return (
     <div>
       <PageHeader
-        title="北京居住证"
+        title="居住证办理",
         subtitle="居住证申领、签注与变更导览，具体以公安机关最新要求为准。"
         extra={<LifeBackButton />}
       />
