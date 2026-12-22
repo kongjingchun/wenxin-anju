@@ -164,6 +164,29 @@ export interface Survey {
   active: boolean
 }
 
+export interface ActivitySignup {
+  residentId: string
+  residentName: string
+  room: string
+  signedAt: string
+}
+
+export interface CommunityActivity {
+  id: string
+  title: string
+  description: string
+  timeText: string
+  place: string
+  capacity: number
+  fee: string
+  phone: string
+  note: string
+  image?: string
+  publishedAt: string
+  active: boolean
+  signups: ActivitySignup[]
+}
+
 export interface ScheduleDay {
   date: string
   openCount: number
@@ -196,6 +219,7 @@ export interface DemoState {
   redeemOrders: RedeemOrder[]
   merchants: Merchant[]
   surveys: Survey[]
+  activities: CommunityActivity[]
   schedule: ScheduleDay[]
   careAlerts: CareAlert[]
 }

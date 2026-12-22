@@ -318,7 +318,7 @@ export function ResidentAppeal() {
             <Card className="border-brand-100 bg-brand-50/50 p-4 text-sm text-brand-900">
               社区需求问卷请前往
               <Link
-                to="/resident/survey"
+                to="/resident/community/survey"
                 className="mx-1 font-medium text-brand-700 underline"
               >
                 需求问卷

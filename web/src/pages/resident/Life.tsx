@@ -10,7 +10,11 @@ import {
   Select,
 } from '../../components/ui'
 import { merchantServices } from '../../data/merchants'
-import { MEDICAL_POLICY, SCHOOL_POLICY } from '../../data/lifePolicies'
+import {
+  MEDICAL_POLICY,
+  RESIDENCE_PERMIT,
+  SCHOOL_POLICY,
+} from '../../data/lifePolicies'
 import { useDemoStore } from '../../store/demoStore'
 
 const LIFE_ENTRIES = [
@@ -42,6 +46,16 @@ const LIFE_ENTRIES = [
       '异地备案类型与办理方式',
       '定点医疗机构直接结算说明',
       '医保咨询电话与现场引导',
+    ],
+  },
+  {
+    to: '/resident/life/permit',
+    title: '北京居住证',
+    desc: '了解申领条件、材料清单与办理渠道',
+    points: [
+      '居住满 6 个月等申领条件',
+      '线上京通或派出所窗口办理',
+      '签注、地址变更与咨询提示',
     ],
   },
 ] as const
@@ -96,23 +110,23 @@ export function ResidentLife() {
         title="生活服务"
         subtitle="选择一项服务后进入对应功能。演示数据，具体以现场公示为准。"
       />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4">
         {LIFE_ENTRIES.map((item, index) => (
           <Link key={item.to} to={item.to} className="block h-full">
-            <Card className="flex h-full min-h-[22rem] flex-col overflow-hidden p-0 transition hover:-translate-y-0.5 hover:border-brand-300 lg:min-h-[32rem]">
-              <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-5 py-6 text-white">
+            <Card className="flex h-full flex-col overflow-hidden p-0 transition hover:-translate-y-0.5 hover:border-brand-300">
+              <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-5 py-4 text-white">
                 <div className="text-xs tracking-[0.18em] text-brand-100">
                   0{index + 1}
                 </div>
-                <div className="mt-3 text-2xl font-semibold tracking-tight">
+                <div className="mt-2 text-xl font-semibold tracking-tight">
                   {item.title}
                 </div>
-                <div className="mt-2 text-sm leading-relaxed text-brand-50/95">
+                <div className="mt-1.5 text-sm leading-relaxed text-brand-50/95">
                   {item.desc}
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <ul className="space-y-3">
+                <ul className="space-y-2">
                   {(item.to === '/resident/life/shops'
                     ? [
                         `当前收录 ${merchantCount} 家合作商户`,
@@ -130,7 +144,7 @@ export function ResidentLife() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-6 text-sm font-medium text-brand-700">
+                <div className="mt-4 text-sm font-medium text-brand-700">
                   进入功能 →
                 </div>
               </div>
@@ -154,6 +168,23 @@ export function ResidentLifeSchool() {
         title={SCHOOL_POLICY.title}
         disclaimer={SCHOOL_POLICY.disclaimer}
         sections={SCHOOL_POLICY.sections}
+      />
+    </div>
+  )
+}
+
+export function ResidentLifePermit() {
+  return (
+    <div>
+      <PageHeader
+        title="北京居住证"
+        subtitle="居住证申领、签注与变更导览，具体以公安机关最新要求为准。"
+        extra={<LifeBackButton />}
+      />
+      <PolicyBlock
+        title={RESIDENCE_PERMIT.title}
+        disclaimer={RESIDENCE_PERMIT.disclaimer}
+        sections={RESIDENCE_PERMIT.sections}
       />
     </div>
   )

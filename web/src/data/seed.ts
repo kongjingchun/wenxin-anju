@@ -8,7 +8,7 @@ function iso(offsetMs = 0) {
   return new Date(now + offsetMs).toISOString()
 }
 
-export const SEED_VERSION = 13
+export const SEED_VERSION = 14
 
 export function createSeedState(): DemoState {
   return {
@@ -359,6 +359,54 @@ export function createSeedState(): DemoState {
         ],
         votesByResidentId: {},
         otherTextByResidentId: {},
+      },
+    ],
+    activities: [
+      {
+        id: 'a1',
+        title: '创客社区“辞旧迎新月-戳戳秀贝雷帽”活动招募',
+        description:
+          '匠心收官，悦享冬日！“辞旧迎新月”夜校系列最后一课与大家见面。精致文艺的戳戳秀贝雷帽，让你亲手“戳”出专属的冬日时尚单品，用指尖艺术为本轮夜校画上圆满句号。',
+        timeText: '12月4日（周五）19:30-20:30',
+        place: '创客小镇7号楼二层温新空间',
+        capacity: 30,
+        fee: '公益课程，免费参与',
+        phone: '62468594',
+        note: '未成年人须有家长全程陪同，家长切实履行监护责任，确保活动过程中孩子安全。',
+        image: '/illustrations/activities/beret.jpg',
+        publishedAt: iso(-8 * day),
+        active: true,
+        signups: [
+          {
+            residentId: 'r2',
+            residentName: '李婉',
+            room: 'B栋-215',
+            signedAt: iso(-7 * day),
+          },
+        ],
+      },
+      {
+        id: 'a2',
+        title: '创客社区“辞旧迎新月-手工小羊挂件”活动招募',
+        description:
+          '新年新气象，“辞旧迎新月”夜校第二课如约而至！一起来制作萌趣可爱的手工小羊挂件，配上寓意吉祥的“福”字吊坠，把新年好运带在身边，让冬日出行多一份软萌陪伴。',
+        timeText: '12月2日（周三）19:30-20:30',
+        place: '创客小镇7号楼二层温新空间',
+        capacity: 30,
+        fee: '公益课程，免费参与',
+        phone: '62468594',
+        note: '报名及相关要求以本页接龙为准，先报先得。',
+        image: '/illustrations/activities/sheep.jpg',
+        publishedAt: iso(-9 * day),
+        active: true,
+        signups: [
+          {
+            residentId: 'r3',
+            residentName: '王磊',
+            room: 'C栋-408',
+            signedAt: iso(-8 * day),
+          },
+        ],
       },
     ],
     schedule: Array.from({ length: 7 }).map((_, i) => ({

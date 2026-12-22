@@ -182,9 +182,10 @@ export function GridDashboard() {
         </Link>
         <Link to="/grid/survey">
           <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
-            <div className="font-semibold text-brand-800">需求问卷</div>
+            <div className="font-semibold text-brand-800">问卷 / 活动</div>
             <p className="mt-2 text-sm text-slate-500">
-              已发布 {state.surveys.length} 份 · 支撑未诉先办
+              已发布问卷 {state.surveys.length} 份 · 活动{' '}
+              {(state.activities ?? []).length} 场
             </p>
             <div className="mt-3 text-xs font-medium text-brand-600">进入 →</div>
           </Card>

@@ -14,11 +14,11 @@ const serviceHotlines = [
 
 const shortcuts = [
   { to: '/resident/appeal', title: '诉求提报', desc: '24小时一键直达社区' },
-  { to: '/resident/survey', title: '需求问卷', desc: '参与社区调研投票' },
   { to: '/resident/vehicle', title: '车辆备案', desc: '电动车登记与审核进度' },
   { to: '/resident/safety', title: '安全签署', desc: '阅读告知并电子签名' },
   { to: '/resident/points', title: '顺手公益', desc: '随手拍与积分兑换' },
-  { to: '/resident/life', title: '生活服务', desc: '入学就医与温馨商户' },
+  { to: '/resident/life', title: '生活服务', desc: '商户、入学就医与居住证' },
+  { to: '/resident/community', title: '问卷/活动', desc: '填写需求问卷与报名社区活动' },
   { to: '/resident/mine', title: '个人中心', desc: '档案与服务记录' },
 ]
 
@@ -185,7 +185,7 @@ export function ResidentHome() {
         ) : null}
       </div>
 
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {shortcuts.map((item) => (
           <Link key={item.to} to={item.to}>
             <Card className="h-full p-4 transition hover:-translate-y-0.5 hover:border-brand-300">

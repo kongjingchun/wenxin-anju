@@ -17,6 +17,7 @@ import type {
   EventSource,
   EventStatus,
   GridStaff,
+  CommunityActivity,
   Merchant,
   PointsSubmission,
   RedeemOrder,
@@ -130,6 +131,18 @@ interface DemoStoreValue {
     description: string
     options: string[]
   }) => void
+  publishActivity: (input: {
+    title: string
+    description: string
+    timeText: string
+    place: string
+    capacity: number
+    fee: string
+    phone: string
+    note: string
+    image?: string
+  }) => string | null
+  signupActivity: (activityId: string) => string | null
   handleCareAlert: (id: string) => void
   addMerchant: (input: Omit<Merchant, 'id'>) => Merchant
   updateMerchant: (merchantId: string, patch: Partial<Omit<Merchant, 'id'>>) => string | null
@@ -871,6 +884,68 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           }
           return { ...s, surveys: [survey, ...s.surveys] }
         }),
+      publishActivity: (input) => {
+        const title = input.title.trim()
+        const timeText = input.timeText.trim()
+        const place = input.place.trim()
+        if (!title) return '请填写活动标题'
+        if (!timeText) return '请填写活动时间'
+        if (!place) return '请填写活动地点'
+        if (!Number.isFinite(input.capacity) || input.capacity < 1) {
+          return '招募人数至少为 1'
+        }
+        patch((s) => {
+          const activity: CommunityActivity = {
+            id: uid('a'),
+            title,
+            description: input.description.trim(),
+            timeText,
+            place,
+            capacity: Math.floor(input.capacity),
+            fee: input.fee.trim() || '公益课程，免费参与',
+            phone: input.phone.trim(),
+            note: input.note.trim(),
+            image: input.image,
+            publishedAt: new Date().toISOString(),
+            active: true,
+            signups: [],
+          }
+          return { ...s, activities: [activity, ...(s.activities ?? [])] }
+        })
+        return null
+      },
+      signupActivity: (activityId) => {
+        const resident = state.residents.find(
+          (r) => r.id === state.currentResidentId,
+        )
+        const activity = (state.activities ?? []).find((a) => a.id === activityId)
+        if (!activity || !activity.active) return '活动不存在或已结束'
+        if (!resident) return '未找到当前住户'
+        if (activity.signups.some((item) => item.residentId === resident.id)) {
+          return '您已报名该活动'
+        }
+        if (activity.signups.length >= activity.capacity) return '名额已满'
+        patch((s) => ({
+          ...s,
+          activities: (s.activities ?? []).map((item) =>
+            item.id === activityId
+              ? {
+                  ...item,
+                  signups: [
+                    ...item.signups,
+                    {
+                      residentId: resident.id,
+                      residentName: resident.name,
+                      room: resident.room,
+                      signedAt: new Date().toISOString(),
+                    },
+                  ],
+                }
+              : item,
+          ),
+        }))
+        return null
+      },
       handleCareAlert: (id) =>
         patch((s) => ({
           ...s,

@@ -8,9 +8,9 @@ const residentNav = [
   { to: '/resident/vehicle', label: '车辆' },
   { to: '/resident/safety', label: '安全签署' },
   { to: '/resident/appeal', label: '诉求' },
-  { to: '/resident/survey', label: '需求问卷' },
   { to: '/resident/points', label: '公益积分' },
   { to: '/resident/life', label: '生活服务' },
+  { to: '/resident/community', label: '问卷/活动' },
   { to: '/resident/mine', label: '我的' },
 ]
 
@@ -22,7 +22,7 @@ const gridNav = [
   { to: '/grid/merchants', label: '商户管理' },
   { to: '/grid/vehicle', label: '车辆台账' },
   { to: '/grid/points', label: '积分运营' },
-  { to: '/grid/survey', label: '需求问卷' },
+  { to: '/grid/survey', label: '问卷/活动' },
 ]
 
 export function AppShell() {

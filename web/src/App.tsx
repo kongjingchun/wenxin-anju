@@ -8,13 +8,16 @@ import { ResidentVehicle } from './pages/resident/Vehicle'
 import { ResidentSafety } from './pages/resident/Safety'
 import { ResidentAppeal } from './pages/resident/Appeal'
 import { ResidentSurvey } from './pages/resident/Survey'
+import { ResidentCommunity } from './pages/resident/Community'
 import { ResidentPoints } from './pages/resident/Points'
 import {
   ResidentLife,
   ResidentLifeMedical,
+  ResidentLifePermit,
   ResidentLifeSchool,
   ResidentLifeShops,
 } from './pages/resident/Life'
+import { ResidentActivities } from './pages/resident/Activities'
 import { ResidentMine } from './pages/resident/Mine'
 import { GridDashboard } from './pages/grid/Dashboard'
 import { GridEvents } from './pages/grid/Events'
@@ -47,12 +50,29 @@ export default function App() {
           <Route path="resident/vehicle" element={<ResidentVehicle />} />
           <Route path="resident/safety" element={<ResidentSafety />} />
           <Route path="resident/appeal" element={<ResidentAppeal />} />
-          <Route path="resident/survey" element={<ResidentSurvey />} />
+          <Route
+            path="resident/survey"
+            element={<Navigate to="/resident/community/survey" replace />}
+          />
           <Route path="resident/points" element={<ResidentPoints />} />
           <Route path="resident/life" element={<ResidentLife />} />
           <Route path="resident/life/shops" element={<ResidentLifeShops />} />
           <Route path="resident/life/school" element={<ResidentLifeSchool />} />
           <Route path="resident/life/medical" element={<ResidentLifeMedical />} />
+          <Route path="resident/life/permit" element={<ResidentLifePermit />} />
+          <Route path="resident/community" element={<ResidentCommunity />}>
+            <Route index element={<Navigate to="survey" replace />} />
+            <Route path="survey" element={<ResidentSurvey />} />
+            <Route path="activities" element={<ResidentActivities />} />
+          </Route>
+          <Route
+            path="resident/life/survey"
+            element={<Navigate to="/resident/community/survey" replace />}
+          />
+          <Route
+            path="resident/life/activities"
+            element={<Navigate to="/resident/community/activities" replace />}
+          />
           <Route path="resident/mine" element={<ResidentMine />} />
           <Route path="grid" element={<GridDashboard />} />
           <Route path="grid/events" element={<GridEvents />} />

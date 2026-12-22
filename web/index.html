@@ -7,6 +7,16 @@
     <title>温新公寓 · AI+社区治理</title>
   </head>
   <body>
+    <script>
+      try {
+        const state = JSON.parse(localStorage.getItem('wenxin_anju_demo_v1') || 'null')
+        if (state?.loggedIn && state.role === 'grid') {
+          document.body.classList.add('theme-admin')
+        }
+      } catch {
+        // React applies the theme after loading fresh or invalid demo state.
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
