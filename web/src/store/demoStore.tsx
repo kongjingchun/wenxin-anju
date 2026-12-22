@@ -131,17 +131,9 @@ interface DemoStoreValue {
     description: string
     options: string[]
   }) => void
-  publishActivity: (input: {
-    title: string
-    description: string
-    timeText: string
-    place: string
-    capacity: number
-    fee: string
-    phone: string
-    note: string
-    image?: string
-  }) => string | null
+  publishActivity: (input: Omit<CommunityActivity, 'id' | 'publishedAt' | 'active' | 'signups'>) => string | null
+  updateActivity: (activityId: string, input: Omit<CommunityActivity, 'id' | 'publishedAt' | 'active' | 'signups'>) => string | null
+  removeActivity: (activityId: string) => void
   signupActivity: (activityId: string) => string | null
   handleCareAlert: (id: string) => void
   addMerchant: (input: Omit<Merchant, 'id'>) => Merchant
@@ -914,6 +906,45 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         })
         return null
       },
+      updateActivity: (activityId, input) => {
+        const title = input.title.trim()
+        const timeText = input.timeText.trim()
+        const place = input.place.trim()
+        if (!title) return '请填写活动标题'
+        if (!timeText) return '请填写活动时间'
+        if (!place) return '请填写活动地点'
+        if (!Number.isFinite(input.capacity) || input.capacity < 1) {
+          return '招募人数至少为 1'
+        }
+        if (!(state.activities ?? []).some((item) => item.id === activityId)) {
+          return '活动不存在或已删除'
+        }
+        patch((s) => ({
+          ...s,
+          activities: (s.activities ?? []).map((activity) =>
+            activity.id === activityId
+              ? {
+                  ...activity,
+                  title,
+                  description: input.description.trim(),
+                  timeText,
+                  place,
+                  capacity: Math.max(Math.floor(input.capacity), activity.signups.length),
+                  fee: input.fee.trim() || '公益课程，免费参与',
+                  phone: input.phone.trim(),
+                  note: input.note.trim(),
+                  image: input.image === undefined ? activity.image : input.image || undefined,
+                }
+              : activity,
+          ),
+        }))
+        return null
+      },
+      removeActivity: (activityId) =>
+        patch((s) => ({
+          ...s,
+          activities: (s.activities ?? []).filter((activity) => activity.id !== activityId),
+        })),
       signupActivity: (activityId) => {
         const resident = state.residents.find(
           (r) => r.id === state.currentResidentId,

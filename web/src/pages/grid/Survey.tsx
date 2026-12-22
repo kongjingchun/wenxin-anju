@@ -8,13 +8,14 @@ import {
   Input,
   PageHeader,
   Textarea,
+  ConfirmDialog,
 } from '../../components/ui'
 import { formatDateTime } from '../../lib/format'
 import { useDemoStore } from '../../store/demoStore'
 
 export function GridSurvey() {
   const navigate = useNavigate()
-  const { state, publishSurvey, publishActivity } = useDemoStore()
+  const { state, publishSurvey, publishActivity, updateActivity, removeActivity } = useDemoStore()
   const [tab, setTab] = useState<'survey' | 'activity'>('survey')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -27,7 +28,10 @@ export function GridSurvey() {
   const [fee, setFee] = useState('公益课程，免费参与')
   const [phone, setPhone] = useState('62468594')
   const [note, setNote] = useState('')
-  const [imageDataUrl, setImageDataUrl] = useState<string | null>(null)
+  const [imageDataUrl, setImageDataUrl] = useState<string | undefined>()
+  const [imagePending, setImagePending] = useState(false)
+  const [editingActivityId, setEditingActivityId] = useState<string | null>(null)
+  const [deletingActivityId, setDeletingActivityId] = useState<string | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
 
   const onSubmitSurvey = (e: FormEvent) => {
@@ -57,17 +61,23 @@ export function GridSurvey() {
       setMsg('图片请控制在 3MB 以内')
       return
     }
+    setImagePending(true)
     const reader = new FileReader()
     reader.onload = () => {
       setImageDataUrl(String(reader.result))
+      setImagePending(false)
       setMsg(null)
+    }
+    reader.onerror = () => {
+      setImagePending(false)
+      setMsg('图片读取失败，请重新选择')
     }
     reader.readAsDataURL(file)
   }
 
   const onSubmitActivity = (e: FormEvent) => {
     e.preventDefault()
-    const err = publishActivity({
+    const activityInput = {
       title: activityTitle,
       description: activityDesc,
       timeText,
@@ -77,7 +87,10 @@ export function GridSurvey() {
       phone,
       note,
       image: imageDataUrl ?? undefined,
-    })
+    }
+    const err = editingActivityId
+      ? updateActivity(editingActivityId, activityInput)
+      : publishActivity(activityInput)
     if (err) {
       setMsg(err)
       return
@@ -85,10 +98,53 @@ export function GridSurvey() {
     setActivityTitle('')
     setActivityDesc('')
     setTimeText('')
+    setPlace('创客小镇7号楼二层温新空间')
+    setCapacity('30')
+    setFee('公益课程，免费参与')
+    setPhone('62468594')
     setNote('')
-    setImageDataUrl(null)
-    setMsg('活动已发布，住户可在「问卷/活动 → 社区活动」中查看并报名接龙')
+    setImageDataUrl(undefined)
+    setImagePending(false)
+    setEditingActivityId(null)
+    setMsg(
+      editingActivityId
+        ? '活动信息已更新，原有报名记录已保留'
+        : '活动已发布，住户可在「问卷/活动 → 社区活动」中查看并报名接龙',
+    )
   }
+
+  const editActivity = (activity: (typeof state.activities)[number]) => {
+    setEditingActivityId(activity.id)
+    setActivityTitle(activity.title)
+    setActivityDesc(activity.description)
+    setTimeText(activity.timeText)
+    setPlace(activity.place)
+    setCapacity(String(activity.capacity))
+    setFee(activity.fee)
+    setPhone(activity.phone)
+    setNote(activity.note)
+    setImageDataUrl(undefined)
+    setMsg(null)
+  }
+
+  const cancelActivityEdit = () => {
+    setEditingActivityId(null)
+    setActivityTitle('')
+    setActivityDesc('')
+    setTimeText('')
+    setPlace('创客小镇7号楼二层温新空间')
+    setCapacity('30')
+    setFee('公益课程，免费参与')
+    setPhone('62468594')
+    setNote('')
+    setImageDataUrl(undefined)
+    setImagePending(false)
+  }
+
+  const editingActivity = (state.activities ?? []).find(
+    (activity) => activity.id === editingActivityId,
+  )
+  const imagePreview = imageDataUrl ?? editingActivity?.image
 
   return (
     <div>
@@ -243,7 +299,7 @@ export function GridSurvey() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
           <Card className="h-fit p-5">
-            <h3 className="font-semibold text-brand-800">发布活动</h3>
+            <h3 className="font-semibold text-brand-800">{editingActivityId ? '编辑活动' : '发布活动'}</h3>
             <form className="mt-3 space-y-3" onSubmit={onSubmitActivity}>
               <Field label="活动标题">
                 <Input
@@ -304,16 +360,33 @@ export function GridSurvey() {
                   onChange={(e) => onPickImage(e.target.files?.[0] ?? null)}
                 />
               </Field>
-              {imageDataUrl ? (
-                <img
-                  src={imageDataUrl}
-                  alt="活动预览"
-                  className="h-32 w-full rounded-xl object-cover"
-                />
+              {imagePreview ? (
+                <div className="rounded-xl border border-brand-100 bg-brand-50/60 p-2">
+                  <img
+                    src={imagePreview}
+                    alt="活动封面预览"
+                    className="h-40 w-full rounded-lg bg-white object-contain"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="mt-2 w-full"
+                    onClick={() => setImageDataUrl('')}
+                  >
+                    移除活动图片
+                  </Button>
+                </div>
               ) : null}
-              <Button type="submit" className="w-full">
-                发布活动
-              </Button>
+              <div className="flex gap-2">
+                <Button type="submit" className="flex-1" disabled={imagePending}>
+                  {imagePending ? '正在处理图片…' : editingActivityId ? '保存修改' : '发布活动'}
+                </Button>
+                {editingActivityId || imagePending ? (
+                  <Button type="button" variant="secondary" onClick={cancelActivityEdit}>
+                    取消
+                  </Button>
+                ) : null}
+              </div>
             </form>
           </Card>
 
@@ -342,7 +415,7 @@ export function GridSurvey() {
                         <img
                           src={activity.image}
                           alt={activity.title}
-                          className="h-16 w-16 rounded-xl object-cover"
+                          className="h-20 w-20 rounded-xl bg-white object-contain ring-1 ring-brand-100"
                         />
                       ) : null}
                     </div>
@@ -352,6 +425,14 @@ export function GridSurvey() {
                     <div className="mt-2 text-xs leading-relaxed text-slate-500">
                       {activity.timeText} · {activity.place} · {activity.fee}
                       {activity.phone ? ` · ${activity.phone}` : ''}
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Button type="button" variant="secondary" onClick={() => editActivity(activity)}>
+                        编辑活动
+                      </Button>
+                      <Button type="button" variant="danger" onClick={() => setDeletingActivityId(activity.id)}>
+                        删除活动
+                      </Button>
                     </div>
                     <div className="mt-3 rounded-xl bg-white/80 p-3">
                       <div className="text-sm font-medium text-brand-800">
@@ -376,6 +457,21 @@ export function GridSurvey() {
           </Card>
         </div>
       )}
+      <ConfirmDialog
+        open={deletingActivityId !== null}
+        title="删除已发布活动"
+        message="删除后住户将无法查看或报名，此活动的报名名单也会一并移除。"
+        confirmText="确认删除"
+        onCancel={() => setDeletingActivityId(null)}
+        onConfirm={() => {
+          if (deletingActivityId) {
+            removeActivity(deletingActivityId)
+            if (editingActivityId === deletingActivityId) cancelActivityEdit()
+            setMsg('活动已删除')
+          }
+          setDeletingActivityId(null)
+        }}
+      />
     </div>
   )
 }
