@@ -177,7 +177,7 @@ export function ResidentLifePermit() {
   return (
     <div>
       <PageHeader
-        title="居住证办理",
+        title="居住证办理"
         subtitle="居住证申领、签注与变更导览，具体以公安机关最新要求为准。"
         extra={<LifeBackButton />}
       />
