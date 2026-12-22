@@ -18,16 +18,31 @@ const LIFE_ENTRIES = [
     to: '/resident/life/shops',
     title: '温馨商户',
     desc: '查看温泉镇合作商户与提供服务',
+    points: [
+      '覆盖 D15生活美学馆、兴泉汇',
+      '可按店名、门牌、类别查询',
+      '展示免费热水、免费充电等服务',
+    ],
   },
   {
     to: '/resident/life/school',
     title: '子女上学',
     desc: '了解异地子女入学分类、材料与办理流程',
+    points: [
+      '非京籍随迁子女入学路径导览',
+      '小学、初中材料与办理流程',
+      '具体以海淀教育最新通知为准',
+    ],
   },
   {
     to: '/resident/life/medical',
     title: '异地就医',
     desc: '了解异地备案、直接结算与咨询渠道',
+    points: [
+      '异地备案类型与办理方式',
+      '定点医疗机构直接结算说明',
+      '医保咨询电话与现场引导',
+    ],
   },
 ] as const
 
@@ -72,24 +87,52 @@ function LifeBackButton() {
 }
 
 export function ResidentLife() {
+  const { state } = useDemoStore()
+  const merchantCount = state.merchants?.length ?? 0
+
   return (
     <div>
       <PageHeader
         title="生活服务"
         subtitle="选择一项服务后进入对应功能。演示数据，具体以现场公示为准。"
       />
-      <div className="grid gap-3 md:grid-cols-3">
-        {LIFE_ENTRIES.map((item) => (
-          <Link key={item.to} to={item.to}>
-            <Card className="h-full p-5 transition hover:-translate-y-0.5 hover:border-brand-300">
-              <div className="text-lg font-semibold text-brand-800">
-                {item.title}
+      <div className="grid gap-4 lg:grid-cols-3">
+        {LIFE_ENTRIES.map((item, index) => (
+          <Link key={item.to} to={item.to} className="block h-full">
+            <Card className="flex h-full min-h-[22rem] flex-col overflow-hidden p-0 transition hover:-translate-y-0.5 hover:border-brand-300 lg:min-h-[32rem]">
+              <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-5 py-6 text-white">
+                <div className="text-xs tracking-[0.18em] text-brand-100">
+                  0{index + 1}
+                </div>
+                <div className="mt-3 text-2xl font-semibold tracking-tight">
+                  {item.title}
+                </div>
+                <div className="mt-2 text-sm leading-relaxed text-brand-50/95">
+                  {item.desc}
+                </div>
               </div>
-              <div className="mt-2 text-sm leading-relaxed text-slate-500">
-                {item.desc}
-              </div>
-              <div className="mt-4 text-xs font-medium text-brand-600">
-                进入功能 →
+              <div className="flex flex-1 flex-col p-5">
+                <ul className="space-y-3">
+                  {(item.to === '/resident/life/shops'
+                    ? [
+                        `当前收录 ${merchantCount} 家合作商户`,
+                        item.points[1],
+                        item.points[2],
+                      ]
+                    : item.points
+                  ).map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6 text-sm font-medium text-brand-700">
+                  进入功能 →
+                </div>
               </div>
             </Card>
           </Link>
@@ -162,7 +205,7 @@ export function ResidentLifeShops() {
     <div>
       <PageHeader
         title="温馨商户"
-        subtitle="三新人群可前往歇脚，获取商户提供的温馨服务。联系人与电话为演示模拟数据。"
+        subtitle="获取商户提供的温馨服务。联系人与电话为演示模拟数据。"
         extra={<LifeBackButton />}
       />
       <Card className="mb-4 p-4">
