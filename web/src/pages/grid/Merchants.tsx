@@ -161,7 +161,7 @@ export function GridMerchants() {
     <div>
       <PageHeader
         title="商户管理"
-        subtitle="维护温泉镇温馨商户名录。服务目前仅可设置免费热水、免费充电；联系人与电话为演示模拟数据，住户端同步展示。"
+        subtitle="维护温泉镇温新商户名录。服务目前仅可设置免费热水、免费充电；联系人与电话为演示模拟数据，住户端同步展示。"
         extra={
           <div className="flex gap-2">
             <Button variant="secondary" onClick={() => navigate('/grid')}>

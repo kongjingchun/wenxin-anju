@@ -20,7 +20,7 @@ import { useDemoStore } from '../../store/demoStore'
 const LIFE_ENTRIES = [
   {
     to: '/resident/life/shops',
-    title: '温馨商户',
+    title: '温新商户',
     desc: '查看温泉镇合作商户与提供服务',
     points: [
       '覆盖 D15生活美学馆、兴泉汇',
@@ -235,7 +235,7 @@ export function ResidentLifeShops() {
   return (
     <div>
       <PageHeader
-        title="温馨商户"
+        title="温新商户"
         subtitle="获取商户提供的温馨服务。联系人与电话为演示模拟数据。"
         extra={<LifeBackButton />}
       />

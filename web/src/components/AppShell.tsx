@@ -79,7 +79,7 @@ export function AppShell() {
                   isAdmin ? 'text-admin-800' : 'text-brand-800'
                 }`}
               >
-                温新公寓 · AI+社区治理
+                温新社区服务平台
               </div>
               <div className="text-xs text-muted">
                 {safetyGate
