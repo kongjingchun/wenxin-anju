@@ -153,7 +153,7 @@ export function LoginPage() {
               isAdmin ? 'text-admin-800' : 'text-brand-800'
             }`}
           >
-            温新公寓
+            温新社区
           </h1>
 
           <p
